@@ -129,3 +129,29 @@ La lógica de negocio (`GameRepository`, `ViewModels`, `Model` y `Network`) cuen
 
 * **APK Firmado (`release`):** `app/release/app-release.apk`
 * **Keystore (`.jks`):** `aprendoiasantiago_key.jks` (Alias: `aprendoiasantiago_alias`)
+
+  # Aprendo IA Santiago
+
+Aplicación móvil Android desarrollada en **Kotlin** y **Jetpack Compose** con arquitectura **MVVM**, conectada mediante **Retrofit** a un ecosistema de **microservicios en Spring Boot** orquestados con **Docker**, **Eureka Server** y **API Gateway**.
+
+---
+
+## Arquitectura del Sistema
+
+* **Frontend Móvil:** Android (Kotlin, Jetpack Compose, Retrofit, Corrutinas, MVVM).
+* **API Gateway:** Enrutador único de peticiones REST en el puerto `8080`.
+* **Service Discovery:** Eureka Server (`8761`) para el registro dinámico de instancias.
+* **Microservicios:**
+  * `ms-jugadores` (`/api/players`)
+  * `ms-contenido` (`/api/points`, `/api/videos`)
+  * `ms-progreso` (`/api/progress`)
+* **Infraestructura:** Contenedores Docker con bases de datos independientes por servicio.
+
+---
+
+## Ejecución del Proyecto
+
+### 1. Levantar el Backend (Docker)
+Desde la carpeta `Backend`:
+```bash
+docker-compose up -d --build
