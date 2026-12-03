@@ -1,0 +1,170 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > WeatherApiService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.aprendoiasantiago.network</a>
+</div>
+
+<h1>Coverage Summary for Class: WeatherApiService (com.example.aprendoiasantiago.network)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">WeatherApiService</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">WeatherApiService$DefaultImpls</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">WeatherApiService$Subclass2</td>
+  </tr>
+  <tr>
+    <td class="name">WeatherApiService$Subclass2$auxiliary$KFNnxawZ</td>
+  </tr>
+  <tr>
+    <td class="name">WeatherApiService$Subclass2$auxiliary$LEZXEImx</td>
+  </tr>
+  <tr>
+    <td class="name">WeatherApiService$Subclass2$auxiliary$lTKN7lIX</td>
+  </tr>
+  <tr>
+    <td class="name">WeatherApiService$Subclass2$auxiliary$OvtUmTSx</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75%
+  </span>
+  <span class="absValue">
+    (3/4)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.aprendoiasantiago.network
+&nbsp;
+&nbsp;import com.google.gson.annotations.SerializedName
+&nbsp;import retrofit2.http.GET
+&nbsp;import retrofit2.http.Query
+&nbsp;
+&nbsp;data class WeatherResponse(
+&nbsp;    @SerializedName(&quot;current_weather&quot;)
+&nbsp;    val currentWeather: CurrentWeather
+&nbsp;)
+&nbsp;
+&nbsp;data class CurrentWeather(
+&nbsp;    val temperature: Double,
+&nbsp;    val windspeed: Double,
+&nbsp;    val weathercode: Int
+&nbsp;)
+&nbsp;
+&nbsp;interface WeatherApiService {
+&nbsp;    @GET(&quot;v1/forecast&quot;)
+&nbsp;    suspend fun getSantiagoWeather(
+<b class="fc">&nbsp;        @Query(&quot;latitude&quot;) latitude: Double = -33.4489,</b>
+<b class="fc">&nbsp;        @Query(&quot;longitude&quot;) longitude: Double = -70.6693,</b>
+<b class="fc">&nbsp;        @Query(&quot;current_weather&quot;) currentWeather: Boolean = true</b>
+<b class="nc">&nbsp;    ): WeatherResponse</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-02 22:59</div>
+</div>
+</body>
+</html>

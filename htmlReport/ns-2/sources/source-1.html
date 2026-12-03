@@ -1,0 +1,372 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GameRepository</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.aprendoiasantiago.data</a>
+</div>
+
+<h1>Coverage Summary for Class: GameRepository (com.example.aprendoiasantiago.data)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GameRepository</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (19/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    72,2%
+  </span>
+  <span class="absValue">
+    (26/36)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (66/66)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">GameRepository$actualizarLocacionSincronizada$1</td>
+  </tr>
+  <tr>
+    <td class="name">GameRepository$crearLocacionSincronizada$1</td>
+  </tr>
+  <tr>
+    <td class="name">GameRepository$eliminarLocacionSincronizada$1</td>
+  </tr>
+  <tr>
+    <td class="name">GameRepository$registrarEscaneoQr$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (2/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    84,6%
+  </span>
+  <span class="absValue">
+    (11/13)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">GameRepository$registrarJugador$1</td>
+  </tr>
+  <tr>
+    <td class="name">GameRepository$sincronizarJugadorRemoto$1</td>
+  </tr>
+  <tr>
+    <td class="name">GameRepository$subirVideoSincronizado$1</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (20/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    70%
+  </span>
+  <span class="absValue">
+    (28/40)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    97,5%
+  </span>
+  <span class="absValue">
+    (77/79)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.aprendoiasantiago.data
+&nbsp;
+&nbsp;import android.util.Log
+&nbsp;import com.example.aprendoiasantiago.model.Player
+&nbsp;import com.example.aprendoiasantiago.model.ProgresoRequest
+&nbsp;import com.example.aprendoiasantiago.model.QrPoint
+&nbsp;import com.example.aprendoiasantiago.model.VideoCapsule
+&nbsp;import com.example.aprendoiasantiago.network.BackendApiService
+&nbsp;import com.example.aprendoiasantiago.network.RetrofitCliente
+&nbsp;import kotlinx.coroutines.CoroutineScope
+&nbsp;import kotlinx.coroutines.Dispatchers
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;
+&nbsp;class GameRepository(
+<b class="fc">&nbsp;    private val playerDb: PlayerDatabaseHelper,</b>
+<b class="fc">&nbsp;    private val mapDb: MapDatabaseHelper,</b>
+<b class="fc">&nbsp;    private val backendApi: BackendApiService = RetrofitCliente.backendApi</b>
+<b class="fc">&nbsp;) {</b>
+&nbsp;
+&nbsp;    // ==========================================
+&nbsp;    // 1. GESTIÓN DE JUGADORES Y PUNTOS
+&nbsp;    // ==========================================
+&nbsp;
+&nbsp;    fun obtenerTodosLosJugadores(): List&lt;Player&gt; {
+<b class="fc">&nbsp;        return playerDb.getAllPlayers()</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun obtenerJugadorPorId(playerId: Int): Player? {
+<b class="fc">&nbsp;        return playerDb.getPlayerById(playerId)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Exige respuesta exitosa del microservicio ms-jugadores (POST /api/players) antes de guardar en SQLite.
+&nbsp;     */
+<b class="fc">&nbsp;    suspend fun registrarJugador(player: Player): Player {</b>
+<b class="pc">&nbsp;        val response = backendApi.createPlayer(player)</b>
+<b class="pc">&nbsp;        if (!response.isSuccessful || response.body() == null) {</b>
+<b class="fc">&nbsp;            throw Exception(&quot;Error del servidor al crear jugador: HTTP ${response.code()}&quot;)</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        val creadoRemoto = response.body()!!</b>
+<b class="fc">&nbsp;        Log.d(&quot;BACKEND_SYNC&quot;, &quot;Jugador guardado en Spring Boot: $creadoRemoto&quot;)</b>
+&nbsp;
+<b class="fc">&nbsp;        playerDb.insertPlayer(</b>
+<b class="fc">&nbsp;            name = creadoRemoto.name,</b>
+<b class="fc">&nbsp;            alias = creadoRemoto.alias,</b>
+<b class="fc">&nbsp;            pass = creadoRemoto.pass,</b>
+<b class="fc">&nbsp;            avatar = creadoRemoto.avatar</b>
+&nbsp;        )
+<b class="fc">&nbsp;        return creadoRemoto</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sincroniza la actualización de puntos/perfil con ms-jugadores (PUT /api/players/{id}).
+&nbsp;     */
+<b class="fc">&nbsp;    suspend fun sincronizarJugadorRemoto(player: Player) {</b>
+<b class="pc">&nbsp;        val response = backendApi.updatePlayer(player.id, player)</b>
+<b class="fc">&nbsp;        if (!response.isSuccessful) {</b>
+<b class="fc">&nbsp;            throw Exception(&quot;Error HTTP al actualizar jugador: ${response.code()}&quot;)</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Log.d(&quot;BACKEND_SYNC&quot;, &quot;Jugador actualizado en Spring Boot: ${player.id}&quot;)</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    fun sumarPuntosJugador(playerId: Int, puntos: Int): Player? {
+<b class="fc">&nbsp;        if (puntos &lt;= 0) return playerDb.getPlayerById(playerId)</b>
+<b class="fc">&nbsp;        playerDb.addPointsToPlayer(playerId, puntos)</b>
+<b class="fc">&nbsp;        return playerDb.getPlayerById(playerId)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // ==========================================
+&nbsp;    // 2. GESTIÓN DE LOCACIONES QR (MS-CONTENIDO + LOCAL)
+&nbsp;    // ==========================================
+&nbsp;
+&nbsp;    fun obtenerTodasLasLocaciones(): List&lt;QrPoint&gt; {
+<b class="fc">&nbsp;        return mapDb.getAllPoints()</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun obtenerLocacionesCompletadas(): List&lt;QrPoint&gt; {
+<b class="fc">&nbsp;        return mapDb.getAllPoints().filter { it.isCompleted }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun obtenerLocacionesPendientes(): List&lt;QrPoint&gt; {
+<b class="fc">&nbsp;        return mapDb.getAllPoints().filter { !it.isCompleted }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun crearLocacion(point: QrPoint): Boolean {
+<b class="fc">&nbsp;        return mapDb.insertPoint(point)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Guarda el punto QR primero en ms-contenido (POST /api/points) y luego en SQLite.
+&nbsp;     */
+<b class="fc">&nbsp;    suspend fun crearLocacionSincronizada(point: QrPoint): Boolean {</b>
+<b class="pc">&nbsp;        val response = backendApi.createPoint(point)</b>
+<b class="pc">&nbsp;        if (!response.isSuccessful || response.body() == null) {</b>
+<b class="fc">&nbsp;            throw Exception(&quot;Error del servidor al crear punto QR: HTTP ${response.code()}&quot;)</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        val creadoRemoto = response.body()!!</b>
+<b class="fc">&nbsp;        Log.d(&quot;BACKEND_SYNC&quot;, &quot;Punto QR guardado en ms-contenido: $creadoRemoto&quot;)</b>
+<b class="fc">&nbsp;        return mapDb.insertPoint(creadoRemoto)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun actualizarLocacion(point: QrPoint): Boolean {
+<b class="fc">&nbsp;        return mapDb.updatePoint(point)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Actualiza el punto QR primero en ms-contenido (PUT /api/points/{id}) y luego en SQLite.
+&nbsp;     */
+<b class="fc">&nbsp;    suspend fun actualizarLocacionSincronizada(point: QrPoint): Boolean {</b>
+<b class="pc">&nbsp;        val response = backendApi.updatePoint(point.id, point)</b>
+<b class="pc">&nbsp;        if (!response.isSuccessful || response.body() == null) {</b>
+<b class="fc">&nbsp;            throw Exception(&quot;Error del servidor al actualizar punto QR: HTTP ${response.code()}&quot;)</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        val actualizadoRemoto = response.body()!!</b>
+<b class="fc">&nbsp;        Log.d(&quot;BACKEND_SYNC&quot;, &quot;Punto QR actualizado en ms-contenido: ${actualizadoRemoto.id}&quot;)</b>
+<b class="fc">&nbsp;        return mapDb.updatePoint(actualizadoRemoto)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun eliminarLocacion(pointId: Int): Boolean {
+<b class="fc">&nbsp;        return mapDb.deletePoint(pointId)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Elimina el punto QR primero en ms-contenido (DELETE /api/points/{id}) y luego en SQLite.
+&nbsp;     */
+<b class="fc">&nbsp;    suspend fun eliminarLocacionSincronizada(pointId: Int): Boolean {</b>
+<b class="pc">&nbsp;        val response = backendApi.deletePoint(pointId)</b>
+<b class="fc">&nbsp;        if (!response.isSuccessful) {</b>
+<b class="fc">&nbsp;            throw Exception(&quot;Error del servidor al eliminar punto QR: HTTP ${response.code()}&quot;)</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        Log.d(&quot;BACKEND_SYNC&quot;, &quot;Punto QR eliminado en ms-contenido: $pointId&quot;)</b>
+<b class="fc">&nbsp;        return mapDb.deletePoint(pointId)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // ==========================================
+&nbsp;    // 3. GESTIÓN DE CÁPSULAS DE VIDEO (MS-CONTENIDO)
+&nbsp;    // ==========================================
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Envía una nueva cápsula de video creada por el rol Creador hacia ms-contenido (POST /api/videos).
+&nbsp;     */
+<b class="fc">&nbsp;    suspend fun subirVideoSincronizado(video: VideoCapsule): VideoCapsule {</b>
+<b class="pc">&nbsp;        val response = backendApi.createVideo(video)</b>
+<b class="pc">&nbsp;        if (!response.isSuccessful || response.body() == null) {</b>
+<b class="fc">&nbsp;            throw Exception(&quot;Error del servidor al subir video: HTTP ${response.code()}&quot;)</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        val guardadoRemoto = response.body()!!</b>
+<b class="fc">&nbsp;        Log.d(&quot;BACKEND_SYNC&quot;, &quot;Video guardado en ms-contenido: $guardadoRemoto&quot;)</b>
+<b class="fc">&nbsp;        return guardadoRemoto</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // ==========================================
+&nbsp;    // 4. FLUJOS DE EXPLORACIÓN Y RECOMPENSAS
+&nbsp;    // ==========================================
+&nbsp;
+&nbsp;    fun registrarEscaneoQr(playerId: Int, pointId: Int, puntosBase: Int = 10): Player? {
+<b class="fc">&nbsp;        mapDb.markPointAsCompleted(pointId)</b>
+<b class="fc">&nbsp;        val jugadorLocal = sumarPuntosJugador(playerId, puntosBase)</b>
+&nbsp;
+&nbsp;        // Comunica los 3 microservicios: ms-progreso valida el jugador (ms-jugadores) y el punto (ms-contenido)
+<b class="fc">&nbsp;        CoroutineScope(Dispatchers.IO).launch {</b>
+&nbsp;            try {
+<b class="fc">&nbsp;                val request = ProgresoRequest(</b>
+<b class="fc">&nbsp;                    playerId = playerId,</b>
+<b class="fc">&nbsp;                    pointId = pointId,</b>
+<b class="fc">&nbsp;                    categoria = &quot;Historia IA&quot;,</b>
+<b class="fc">&nbsp;                    puntosGanados = puntosBase</b>
+&nbsp;                )
+<b class="pc">&nbsp;                val response = backendApi.registrarProgresoRemoto(request)</b>
+<b class="pc">&nbsp;                if (response.isSuccessful) {</b>
+<b class="fc">&nbsp;                    Log.d(&quot;BACKEND_SYNC&quot;, &quot;Progreso registrado entre los 3 MS: ${response.body()}&quot;)</b>
+&nbsp;                } else {
+<b class="fc">&nbsp;                    Log.w(&quot;BACKEND_SYNC&quot;, &quot;No se pudo sincronizar progreso remoto: HTTP ${response.code()}&quot;)</b>
+&nbsp;                }
+<b class="nc">&nbsp;            } catch (e: Exception) {</b>
+<b class="nc">&nbsp;                Log.e(&quot;BACKEND_SYNC&quot;, &quot;Error de red sincronizando ms-progreso: ${e.message}&quot;)</b>
+&nbsp;            }
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+<b class="fc">&nbsp;        return jugadorLocal</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun registrarVideoCompletado(playerId: Int, puntosBonus: Int): Player? {
+<b class="fc">&nbsp;        return sumarPuntosJugador(playerId, puntosBonus)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun registrarSelfieTuristica(playerId: Int, puntosSelfie: Int = 100): Player? {
+<b class="fc">&nbsp;        return sumarPuntosJugador(playerId, puntosSelfie)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-02 22:59</div>
+</div>
+</body>
+</html>

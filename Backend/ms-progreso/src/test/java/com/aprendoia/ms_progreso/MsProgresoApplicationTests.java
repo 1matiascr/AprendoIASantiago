@@ -1,0 +1,13 @@
+package com.aprendoia.ms_progreso;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class MsProgresoApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

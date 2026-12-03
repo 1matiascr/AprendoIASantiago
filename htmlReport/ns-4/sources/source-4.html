@@ -1,0 +1,129 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > WeatherResponse</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.aprendoiasantiago.network</a>
+</div>
+
+<h1>Coverage Summary for Class: WeatherResponse (com.example.aprendoiasantiago.network)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">WeatherResponse</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.aprendoiasantiago.network
+&nbsp;
+&nbsp;import com.google.gson.annotations.SerializedName
+&nbsp;import retrofit2.http.GET
+&nbsp;import retrofit2.http.Query
+&nbsp;
+<b class="fc">&nbsp;data class WeatherResponse(</b>
+<b class="fc">&nbsp;    @SerializedName(&quot;current_weather&quot;)</b>
+&nbsp;    val currentWeather: CurrentWeather
+&nbsp;)
+&nbsp;
+&nbsp;data class CurrentWeather(
+&nbsp;    val temperature: Double,
+&nbsp;    val windspeed: Double,
+&nbsp;    val weathercode: Int
+&nbsp;)
+&nbsp;
+&nbsp;interface WeatherApiService {
+&nbsp;    @GET(&quot;v1/forecast&quot;)
+&nbsp;    suspend fun getSantiagoWeather(
+&nbsp;        @Query(&quot;latitude&quot;) latitude: Double = -33.4489,
+&nbsp;        @Query(&quot;longitude&quot;) longitude: Double = -70.6693,
+&nbsp;        @Query(&quot;current_weather&quot;) currentWeather: Boolean = true
+&nbsp;    ): WeatherResponse
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-02 22:59</div>
+</div>
+</body>
+</html>

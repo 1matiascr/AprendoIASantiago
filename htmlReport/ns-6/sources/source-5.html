@@ -1,0 +1,622 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GestionLocacionesScreenKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.aprendoiasantiago.ui.screens</a>
+</div>
+
+<h1>Coverage Summary for Class: GestionLocacionesScreenKt (com.example.aprendoiasantiago.ui.screens)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GestionLocacionesScreenKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/49)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/32)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/221)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">GestionLocacionesScreenKt$GestionLocacionesScreen$1$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">GestionLocacionesScreenKt$GestionLocacionesScreen$3$1$1$1$10$2$1$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/30)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">GestionLocacionesScreenKt$GestionLocacionesScreen$3$1$2$1$1$1$2$2$1$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/52)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/42)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/260)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.aprendoiasantiago.ui.screens
+&nbsp;
+&nbsp;import android.widget.Toast
+&nbsp;import androidx.compose.foundation.layout.*
+&nbsp;import androidx.compose.foundation.rememberScrollState
+&nbsp;import androidx.compose.foundation.shape.RoundedCornerShape
+&nbsp;import androidx.compose.foundation.text.KeyboardOptions
+&nbsp;import androidx.compose.foundation.verticalScroll
+&nbsp;import androidx.compose.material.icons.Icons
+&nbsp;import androidx.compose.material.icons.automirrored.filled.ArrowBack
+&nbsp;import androidx.compose.material.icons.filled.AddLocation
+&nbsp;import androidx.compose.material.icons.filled.Delete
+&nbsp;import androidx.compose.material.icons.filled.Description
+&nbsp;import androidx.compose.material.icons.filled.Edit
+&nbsp;import androidx.compose.material.icons.filled.Image
+&nbsp;import androidx.compose.material.icons.filled.LocationOn
+&nbsp;import androidx.compose.material.icons.filled.PinDrop
+&nbsp;import androidx.compose.material.icons.filled.Save
+&nbsp;import androidx.compose.material.icons.filled.Star
+&nbsp;import androidx.compose.material.icons.filled.VideoLibrary
+&nbsp;import androidx.compose.material3.*
+&nbsp;import androidx.compose.runtime.*
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.platform.LocalContext
+&nbsp;import androidx.compose.ui.text.font.FontWeight
+&nbsp;import androidx.compose.ui.text.input.ImeAction
+&nbsp;import androidx.compose.ui.text.input.KeyboardType
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import androidx.compose.ui.unit.sp
+&nbsp;import com.example.aprendoiasantiago.data.GameRepository
+&nbsp;import com.example.aprendoiasantiago.data.MapDatabaseHelper
+&nbsp;import com.example.aprendoiasantiago.data.PlayerDatabaseHelper
+&nbsp;import com.example.aprendoiasantiago.model.QrPoint
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;
+&nbsp;@OptIn(ExperimentalMaterial3Api::class)
+&nbsp;@Composable
+&nbsp;fun GestionLocacionesScreen(
+<b class="nc">&nbsp;    initialLat: Double? = null,</b>
+<b class="nc">&nbsp;    initialLng: Double? = null,</b>
+&nbsp;    onNavigateBack: () -&gt; Unit
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    val context = LocalContext.current</b>
+<b class="nc">&nbsp;    val scope = rememberCoroutineScope()</b>
+<b class="nc">&nbsp;    val repository = remember {</b>
+<b class="nc">&nbsp;        GameRepository(</b>
+<b class="nc">&nbsp;            playerDb = PlayerDatabaseHelper(context),</b>
+<b class="nc">&nbsp;            mapDb = MapDatabaseHelper(context)</b>
+<b class="nc">&nbsp;        )</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    var locacionesList by remember { mutableStateOf(listOf&lt;QrPoint&gt;()) }</b>
+<b class="nc">&nbsp;    var selectedPointId by remember { mutableStateOf&lt;Int?&gt;(null) }</b>
+&nbsp;
+&nbsp;    // Campos del Formulario
+<b class="nc">&nbsp;    var nombre by remember { mutableStateOf(&quot;&quot;) }</b>
+<b class="nc">&nbsp;    var descripcion by remember { mutableStateOf(&quot;&quot;) }</b>
+<b class="nc">&nbsp;    var latitud by remember { mutableStateOf(initialLat?.toString() ?: &quot;-33.4372&quot;) }</b>
+<b class="nc">&nbsp;    var longitud by remember { mutableStateOf(initialLng?.toString() ?: &quot;-70.6506&quot;) }</b>
+<b class="nc">&nbsp;    var puntosBase by remember { mutableStateOf(&quot;10&quot;) }</b>
+<b class="nc">&nbsp;    var imageUrl by remember { mutableStateOf(&quot;&quot;) }</b>
+<b class="nc">&nbsp;    var videoAsociado by remember { mutableStateOf(&quot;Introducción a la IA&quot;) }</b>
+&nbsp;
+&nbsp;    // Control de Menú desplegable para videos
+<b class="nc">&nbsp;    var dropdownExpanded by remember { mutableStateOf(false) }</b>
+<b class="nc">&nbsp;    val videosDisponibles = listOf(</b>
+<b class="nc">&nbsp;        &quot;Introducción a la IA (Triskeledu)&quot;,</b>
+<b class="nc">&nbsp;        &quot;Fundamentos de IA en Santiago&quot;,</b>
+<b class="nc">&nbsp;        &quot;Robótica e IA en el Parque Forestal&quot;,</b>
+<b class="nc">&nbsp;        &quot;IA y Medio Ambiente en Bellas Artes&quot;,</b>
+<b class="nc">&nbsp;        &quot;Sin video asociado&quot;</b>
+&nbsp;    )
+&nbsp;
+<b class="nc">&nbsp;    var errorMensaje by remember { mutableStateOf&lt;String?&gt;(null) }</b>
+&nbsp;
+&nbsp;    fun recargarLocaciones() {
+<b class="nc">&nbsp;        locacionesList = repository.obtenerTodasLasLocaciones()</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    LaunchedEffect(Unit) {</b>
+<b class="nc">&nbsp;        recargarLocaciones()</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun limpiarFormulario() {
+<b class="nc">&nbsp;        selectedPointId = null</b>
+<b class="nc">&nbsp;        nombre = &quot;&quot;</b>
+<b class="nc">&nbsp;        descripcion = &quot;&quot;</b>
+<b class="nc">&nbsp;        latitud = &quot;-33.4372&quot;</b>
+<b class="nc">&nbsp;        longitud = &quot;-70.6506&quot;</b>
+<b class="nc">&nbsp;        puntosBase = &quot;10&quot;</b>
+<b class="nc">&nbsp;        imageUrl = &quot;&quot;</b>
+<b class="nc">&nbsp;        videoAsociado = videosDisponibles.first()</b>
+<b class="nc">&nbsp;        errorMensaje = null</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    Scaffold(</b>
+<b class="nc">&nbsp;        topBar = {</b>
+<b class="nc">&nbsp;            TopAppBar(</b>
+&nbsp;                title = { Text(&quot;Gestión de Locaciones (Admin)&quot;, fontWeight = FontWeight.Bold) },
+<b class="nc">&nbsp;                navigationIcon = {</b>
+<b class="nc">&nbsp;                    IconButton(onClick = onNavigateBack) {</b>
+&nbsp;                        Icon(
+&nbsp;                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+&nbsp;                            contentDescription = &quot;Volver&quot;
+&nbsp;                        )
+&nbsp;                    }
+&nbsp;                },
+<b class="nc">&nbsp;                colors = TopAppBarDefaults.topAppBarColors(</b>
+<b class="nc">&nbsp;                    containerColor = MaterialTheme.colorScheme.errorContainer</b>
+&nbsp;                )
+&nbsp;            )
+&nbsp;        }
+<b class="nc">&nbsp;    ) { innerPadding -&gt;</b>
+<b class="nc">&nbsp;        Column(</b>
+<b class="nc">&nbsp;            modifier = Modifier</b>
+<b class="nc">&nbsp;                .fillMaxSize()</b>
+<b class="nc">&nbsp;                .padding(innerPadding)</b>
+<b class="nc">&nbsp;                .verticalScroll(rememberScrollState())</b>
+<b class="nc">&nbsp;                .padding(16.dp),</b>
+<b class="nc">&nbsp;            verticalArrangement = Arrangement.spacedBy(16.dp)</b>
+&nbsp;        ) {
+&nbsp;            // Tarjeta Formulario de Administración
+<b class="nc">&nbsp;            Card(</b>
+<b class="nc">&nbsp;                shape = RoundedCornerShape(20.dp),</b>
+<b class="nc">&nbsp;                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),</b>
+<b class="nc">&nbsp;                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),</b>
+<b class="nc">&nbsp;                modifier = Modifier.fillMaxWidth()</b>
+<b class="nc">&nbsp;            ) {</b>
+<b class="nc">&nbsp;                Column(</b>
+<b class="nc">&nbsp;                    modifier = Modifier.padding(16.dp),</b>
+<b class="nc">&nbsp;                    verticalArrangement = Arrangement.spacedBy(12.dp)</b>
+&nbsp;                ) {
+<b class="nc">&nbsp;                    Row(verticalAlignment = Alignment.CenterVertically) {</b>
+<b class="nc">&nbsp;                        Icon(</b>
+<b class="nc">&nbsp;                            imageVector = Icons.Default.AddLocation,</b>
+<b class="nc">&nbsp;                            contentDescription = null,</b>
+<b class="nc">&nbsp;                            tint = MaterialTheme.colorScheme.primary,</b>
+<b class="nc">&nbsp;                            modifier = Modifier.size(26.dp)</b>
+&nbsp;                        )
+<b class="nc">&nbsp;                        Spacer(modifier = Modifier.width(8.dp))</b>
+<b class="nc">&nbsp;                        Text(</b>
+<b class="nc">&nbsp;                            text = if (selectedPointId == null) &quot;Agregar Nueva Locación QR&quot; else &quot;Editar Locación #${selectedPointId}&quot;,</b>
+<b class="nc">&nbsp;                            fontSize = 18.sp,</b>
+<b class="nc">&nbsp;                            fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                            color = MaterialTheme.colorScheme.onSurfaceVariant</b>
+&nbsp;                        )
+<b class="nc">&nbsp;                    }</b>
+&nbsp;
+&nbsp;                    // 1. Campo Nombre
+<b class="nc">&nbsp;                    OutlinedTextField(</b>
+<b class="nc">&nbsp;                        value = nombre,</b>
+<b class="nc">&nbsp;                        onValueChange = {</b>
+<b class="nc">&nbsp;                            nombre = it</b>
+<b class="nc">&nbsp;                            errorMensaje = null</b>
+&nbsp;                        },
+&nbsp;                        label = { Text(&quot;Nombre del lugar / Hito&quot;) },
+&nbsp;                        leadingIcon = { Icon(Icons.Default.LocationOn, contentDescription = null) },
+<b class="nc">&nbsp;                        singleLine = true,</b>
+<b class="nc">&nbsp;                        modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next)</b>
+&nbsp;                    )
+&nbsp;
+&nbsp;                    // 2. Campo Descripción
+<b class="nc">&nbsp;                    OutlinedTextField(</b>
+<b class="nc">&nbsp;                        value = descripcion,</b>
+<b class="nc">&nbsp;                        onValueChange = {</b>
+<b class="nc">&nbsp;                            descripcion = it</b>
+<b class="nc">&nbsp;                            errorMensaje = null</b>
+&nbsp;                        },
+&nbsp;                        label = { Text(&quot;Descripción o Reseña Turística&quot;) },
+&nbsp;                        leadingIcon = { Icon(Icons.Default.Description, contentDescription = null) },
+<b class="nc">&nbsp;                        modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next)</b>
+&nbsp;                    )
+&nbsp;
+&nbsp;                    // 3. Coordenadas (Latitud y Longitud)
+<b class="nc">&nbsp;                    Row(</b>
+<b class="nc">&nbsp;                        modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                        horizontalArrangement = Arrangement.spacedBy(10.dp)</b>
+&nbsp;                    ) {
+<b class="nc">&nbsp;                        OutlinedTextField(</b>
+<b class="nc">&nbsp;                            value = latitud,</b>
+<b class="nc">&nbsp;                            onValueChange = { latitud = it },</b>
+&nbsp;                            label = { Text(&quot;Latitud&quot;) },
+&nbsp;                            leadingIcon = { Icon(Icons.Default.PinDrop, contentDescription = null) },
+<b class="nc">&nbsp;                            singleLine = true,</b>
+<b class="nc">&nbsp;                            modifier = Modifier.weight(1f),</b>
+<b class="nc">&nbsp;                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next)</b>
+&nbsp;                        )
+&nbsp;
+<b class="nc">&nbsp;                        OutlinedTextField(</b>
+<b class="nc">&nbsp;                            value = longitud,</b>
+<b class="nc">&nbsp;                            onValueChange = { longitud = it },</b>
+&nbsp;                            label = { Text(&quot;Longitud&quot;) },
+<b class="nc">&nbsp;                            singleLine = true,</b>
+<b class="nc">&nbsp;                            modifier = Modifier.weight(1f),</b>
+<b class="nc">&nbsp;                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next)</b>
+&nbsp;                        )
+<b class="nc">&nbsp;                    }</b>
+&nbsp;
+&nbsp;                    // 4. Puntos Base
+<b class="nc">&nbsp;                    OutlinedTextField(</b>
+<b class="nc">&nbsp;                        value = puntosBase,</b>
+<b class="nc">&nbsp;                        onValueChange = { puntosBase = it },</b>
+&nbsp;                        label = { Text(&quot;Puntos otorgados al escanear&quot;) },
+&nbsp;                        leadingIcon = { Icon(Icons.Default.Star, contentDescription = null) },
+<b class="nc">&nbsp;                        singleLine = true,</b>
+<b class="nc">&nbsp;                        modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next)</b>
+&nbsp;                    )
+&nbsp;
+&nbsp;                    // 5. URL o Ruta de la Imagen Representativa del Lugar
+<b class="nc">&nbsp;                    OutlinedTextField(</b>
+<b class="nc">&nbsp;                        value = imageUrl,</b>
+<b class="nc">&nbsp;                        onValueChange = { imageUrl = it },</b>
+&nbsp;                        label = { Text(&quot;URL de la foto del lugar (http/https)&quot;) },
+&nbsp;                        leadingIcon = { Icon(Icons.Default.Image, contentDescription = null) },
+<b class="nc">&nbsp;                        singleLine = true,</b>
+<b class="nc">&nbsp;                        modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next)</b>
+&nbsp;                    )
+&nbsp;
+&nbsp;                    // 6. Vincular Cápsula de Video Educativo
+<b class="nc">&nbsp;                    ExposedDropdownMenuBox(</b>
+<b class="nc">&nbsp;                        expanded = dropdownExpanded,</b>
+<b class="nc">&nbsp;                        onExpandedChange = { dropdownExpanded = !dropdownExpanded }</b>
+<b class="nc">&nbsp;                    ) {</b>
+<b class="nc">&nbsp;                        OutlinedTextField(</b>
+<b class="nc">&nbsp;                            value = videoAsociado,</b>
+<b class="nc">&nbsp;                            onValueChange = {},</b>
+<b class="nc">&nbsp;                            readOnly = true,</b>
+&nbsp;                            label = { Text(&quot;Vincular Cápsula de Video (Creador)&quot;) },
+&nbsp;                            leadingIcon = { Icon(Icons.Default.VideoLibrary, contentDescription = null) },
+<b class="nc">&nbsp;                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded) },</b>
+<b class="nc">&nbsp;                            modifier = Modifier</b>
+<b class="nc">&nbsp;                                .menuAnchor()</b>
+<b class="nc">&nbsp;                                .fillMaxWidth()</b>
+&nbsp;                        )
+<b class="nc">&nbsp;                        ExposedDropdownMenu(</b>
+<b class="nc">&nbsp;                            expanded = dropdownExpanded,</b>
+<b class="nc">&nbsp;                            onDismissRequest = { dropdownExpanded = false }</b>
+<b class="nc">&nbsp;                        ) {</b>
+<b class="nc">&nbsp;                            videosDisponibles.forEach { item -&gt;</b>
+<b class="nc">&nbsp;                                DropdownMenuItem(</b>
+<b class="nc">&nbsp;                                    text = { Text(item) },</b>
+<b class="nc">&nbsp;                                    onClick = {</b>
+<b class="nc">&nbsp;                                        videoAsociado = item</b>
+<b class="nc">&nbsp;                                        dropdownExpanded = false</b>
+&nbsp;                                    }
+&nbsp;                                )
+<b class="nc">&nbsp;                            }</b>
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;
+<b class="nc">&nbsp;                    errorMensaje?.let { err -&gt;</b>
+<b class="nc">&nbsp;                        Text(</b>
+<b class="nc">&nbsp;                            text = err,</b>
+<b class="nc">&nbsp;                            color = MaterialTheme.colorScheme.error,</b>
+<b class="nc">&nbsp;                            fontSize = 12.sp,</b>
+<b class="nc">&nbsp;                            fontWeight = FontWeight.SemiBold</b>
+&nbsp;                        )
+<b class="nc">&nbsp;                    }</b>
+&nbsp;
+<b class="nc">&nbsp;                    Row(</b>
+<b class="nc">&nbsp;                        modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                        horizontalArrangement = Arrangement.spacedBy(8.dp)</b>
+&nbsp;                    ) {
+<b class="nc">&nbsp;                        if (selectedPointId != null) {</b>
+<b class="nc">&nbsp;                            OutlinedButton(</b>
+<b class="nc">&nbsp;                                onClick = { limpiarFormulario() },</b>
+<b class="nc">&nbsp;                                modifier = Modifier.weight(1f)</b>
+&nbsp;                            ) {
+&nbsp;                                Text(&quot;Cancelar&quot;)
+&nbsp;                            }
+&nbsp;                        }
+&nbsp;
+<b class="nc">&nbsp;                        Button(</b>
+<b class="nc">&nbsp;                            onClick = {</b>
+<b class="nc">&nbsp;                                if (nombre.isBlank() || descripcion.isBlank()) {</b>
+<b class="nc">&nbsp;                                    errorMensaje = &quot;Ingresa nombre y descripción para la locación.&quot;</b>
+&nbsp;                                    return@Button
+&nbsp;                                }
+<b class="nc">&nbsp;                                val lat = latitud.toDoubleOrNull() ?: -33.4372</b>
+<b class="nc">&nbsp;                                val lng = longitud.toDoubleOrNull() ?: -70.6506</b>
+<b class="nc">&nbsp;                                val pts = puntosBase.toIntOrNull() ?: 10</b>
+&nbsp;
+<b class="nc">&nbsp;                                scope.launch {</b>
+&nbsp;                                    try {
+<b class="nc">&nbsp;                                        if (selectedPointId == null) {</b>
+<b class="nc">&nbsp;                                            val newPoint = QrPoint(</b>
+<b class="nc">&nbsp;                                                id = (locacionesList.maxOfOrNull { it.id } ?: 0) + 1,</b>
+<b class="nc">&nbsp;                                                name = nombre.trim(),</b>
+<b class="nc">&nbsp;                                                description = descripcion.trim(),</b>
+<b class="nc">&nbsp;                                                latitude = lat,</b>
+<b class="nc">&nbsp;                                                longitude = lng,</b>
+<b class="nc">&nbsp;                                                isCompleted = false,</b>
+<b class="nc">&nbsp;                                                distanceMeters = pts,</b>
+<b class="nc">&nbsp;                                                imageUrl = imageUrl.trim()</b>
+&nbsp;                                            )
+<b class="nc">&nbsp;                                            repository.crearLocacionSincronizada(newPoint)</b>
+<b class="nc">&nbsp;                                            Toast.makeText(context, &quot;¡Locación creada y sincronizada!&quot;, Toast.LENGTH_SHORT).show()</b>
+&nbsp;                                        } else {
+<b class="nc">&nbsp;                                            val updatedPoint = QrPoint(</b>
+<b class="nc">&nbsp;                                                id = selectedPointId!!,</b>
+<b class="nc">&nbsp;                                                name = nombre.trim(),</b>
+<b class="nc">&nbsp;                                                description = descripcion.trim(),</b>
+<b class="nc">&nbsp;                                                latitude = lat,</b>
+<b class="nc">&nbsp;                                                longitude = lng,</b>
+<b class="nc">&nbsp;                                                isCompleted = false,</b>
+<b class="nc">&nbsp;                                                distanceMeters = pts,</b>
+<b class="nc">&nbsp;                                                imageUrl = imageUrl.trim()</b>
+&nbsp;                                            )
+<b class="nc">&nbsp;                                            repository.actualizarLocacionSincronizada(updatedPoint)</b>
+<b class="nc">&nbsp;                                            Toast.makeText(context, &quot;Locación actualizada y sincronizada&quot;, Toast.LENGTH_SHORT).show()</b>
+&nbsp;                                        }
+&nbsp;
+<b class="nc">&nbsp;                                        recargarLocaciones()</b>
+<b class="nc">&nbsp;                                        limpiarFormulario()</b>
+&nbsp;                                    } catch (e: Exception) {
+<b class="nc">&nbsp;                                        Toast.makeText(</b>
+<b class="nc">&nbsp;                                            context,</b>
+<b class="nc">&nbsp;                                            &quot;Error: El servidor backend no responde. Cambios no guardados.&quot;,</b>
+<b class="nc">&nbsp;                                            Toast.LENGTH_LONG</b>
+<b class="nc">&nbsp;                                        ).show()</b>
+&nbsp;                                    }
+&nbsp;                                }
+&nbsp;                            },
+<b class="nc">&nbsp;                            modifier = Modifier.weight(1f),</b>
+<b class="nc">&nbsp;                            shape = RoundedCornerShape(12.dp)</b>
+<b class="nc">&nbsp;                        ) {</b>
+<b class="nc">&nbsp;                            Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp))</b>
+<b class="nc">&nbsp;                            Spacer(modifier = Modifier.width(6.dp))</b>
+<b class="nc">&nbsp;                            Text(if (selectedPointId == null) &quot;Guardar&quot; else &quot;Actualizar&quot;)</b>
+&nbsp;                        }
+<b class="nc">&nbsp;                    }</b>
+<b class="nc">&nbsp;                }</b>
+&nbsp;            }
+&nbsp;
+&nbsp;            // Lista de Locaciones Existentes
+<b class="nc">&nbsp;            Text(</b>
+<b class="nc">&nbsp;                text = &quot;Locaciones Registradas (${locacionesList.size})&quot;,</b>
+<b class="nc">&nbsp;                fontSize = 18.sp,</b>
+<b class="nc">&nbsp;                fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                color = MaterialTheme.colorScheme.onBackground</b>
+&nbsp;            )
+&nbsp;
+<b class="nc">&nbsp;            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {</b>
+<b class="nc">&nbsp;                locacionesList.forEach { point -&gt;</b>
+<b class="nc">&nbsp;                    Card(</b>
+<b class="nc">&nbsp;                        shape = RoundedCornerShape(14.dp),</b>
+<b class="nc">&nbsp;                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),</b>
+<b class="nc">&nbsp;                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),</b>
+<b class="nc">&nbsp;                        modifier = Modifier.fillMaxWidth()</b>
+<b class="nc">&nbsp;                    ) {</b>
+<b class="nc">&nbsp;                        Row(</b>
+<b class="nc">&nbsp;                            modifier = Modifier</b>
+<b class="nc">&nbsp;                                .fillMaxWidth()</b>
+<b class="nc">&nbsp;                                .padding(14.dp),</b>
+<b class="nc">&nbsp;                            verticalAlignment = Alignment.CenterVertically,</b>
+<b class="nc">&nbsp;                            horizontalArrangement = Arrangement.SpaceBetween</b>
+&nbsp;                        ) {
+<b class="nc">&nbsp;                            Column(modifier = Modifier.weight(1f)) {</b>
+<b class="nc">&nbsp;                                Text(</b>
+<b class="nc">&nbsp;                                    text = point.name,</b>
+<b class="nc">&nbsp;                                    fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                                    fontSize = 15.sp</b>
+&nbsp;                                )
+<b class="nc">&nbsp;                                Text(</b>
+<b class="nc">&nbsp;                                    text = point.description,</b>
+<b class="nc">&nbsp;                                    fontSize = 12.sp,</b>
+<b class="nc">&nbsp;                                    color = MaterialTheme.colorScheme.onSurfaceVariant</b>
+&nbsp;                                )
+<b class="nc">&nbsp;                                Text(</b>
+<b class="nc">&nbsp;                                    text = &quot;Coords: ${point.latitude}, ${point.longitude}&quot;,</b>
+<b class="nc">&nbsp;                                    fontSize = 11.sp,</b>
+<b class="nc">&nbsp;                                    color = MaterialTheme.colorScheme.primary</b>
+&nbsp;                                )
+<b class="nc">&nbsp;                            }</b>
+&nbsp;
+<b class="nc">&nbsp;                            Row {</b>
+<b class="nc">&nbsp;                                IconButton(onClick = {</b>
+<b class="nc">&nbsp;                                    selectedPointId = point.id</b>
+<b class="nc">&nbsp;                                    nombre = point.name</b>
+<b class="nc">&nbsp;                                    descripcion = point.description</b>
+<b class="nc">&nbsp;                                    latitud = point.latitude.toString()</b>
+<b class="nc">&nbsp;                                    longitud = point.longitude.toString()</b>
+<b class="nc">&nbsp;                                    puntosBase = point.distanceMeters.toString()</b>
+<b class="nc">&nbsp;                                    imageUrl = point.imageUrl</b>
+&nbsp;                                }) {
+&nbsp;                                    Icon(
+&nbsp;                                        imageVector = Icons.Default.Edit,
+&nbsp;                                        contentDescription = &quot;Editar&quot;,
+&nbsp;                                        tint = MaterialTheme.colorScheme.primary
+&nbsp;                                    )
+&nbsp;                                }
+&nbsp;
+<b class="nc">&nbsp;                                IconButton(onClick = {</b>
+<b class="nc">&nbsp;                                    scope.launch {</b>
+&nbsp;                                        try {
+<b class="nc">&nbsp;                                            repository.eliminarLocacionSincronizada(point.id)</b>
+<b class="nc">&nbsp;                                            Toast.makeText(context, &quot;Locación eliminada&quot;, Toast.LENGTH_SHORT).show()</b>
+<b class="nc">&nbsp;                                            recargarLocaciones()</b>
+&nbsp;                                        } catch (e: Exception) {
+<b class="nc">&nbsp;                                            Toast.makeText(</b>
+<b class="nc">&nbsp;                                                context,</b>
+<b class="nc">&nbsp;                                                &quot;Error: El servidor backend no responde. No se pudo eliminar.&quot;,</b>
+<b class="nc">&nbsp;                                                Toast.LENGTH_LONG</b>
+<b class="nc">&nbsp;                                            ).show()</b>
+&nbsp;                                        }
+&nbsp;                                    }
+&nbsp;                                }) {
+&nbsp;                                    Icon(
+&nbsp;                                        imageVector = Icons.Default.Delete,
+&nbsp;                                        contentDescription = &quot;Eliminar&quot;,
+&nbsp;                                        tint = MaterialTheme.colorScheme.error
+&nbsp;                                    )
+&nbsp;                                }
+<b class="nc">&nbsp;                            }</b>
+<b class="nc">&nbsp;                        }</b>
+&nbsp;                    }
+<b class="nc">&nbsp;                }</b>
+<b class="nc">&nbsp;            }</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-02 22:59</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,240 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DetallePuntoUiState</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.aprendoiasantiago.ui.viewmodels</a>
+</div>
+
+<h1>Coverage Summary for Class: DetallePuntoUiState (com.example.aprendoiasantiago.ui.viewmodels)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DetallePuntoUiState</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.aprendoiasantiago.ui.viewmodels
+&nbsp;
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import com.example.aprendoiasantiago.data.GameRepository
+&nbsp;import com.example.aprendoiasantiago.model.Player
+&nbsp;import com.example.aprendoiasantiago.model.QrPoint
+&nbsp;import com.example.aprendoiasantiago.ui.screens.VideoQrData
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import org.json.JSONException
+&nbsp;import org.json.JSONObject
+&nbsp;
+&nbsp;// Estado completo y reactivo para la pantalla DetallePuntoScreen
+&nbsp;data class DetallePuntoUiState(
+<b class="fc">&nbsp;    val qrCompletado: Boolean = false,</b>
+<b class="fc">&nbsp;    val videoVisto: Boolean = false,</b>
+<b class="fc">&nbsp;    val videoData: VideoQrData? = null,</b>
+<b class="fc">&nbsp;    val mensajeEstado: String? = null,</b>
+<b class="fc">&nbsp;    val jugadorActualizado: Player? = null</b>
+<b class="fc">&nbsp;)</b>
+&nbsp;
+&nbsp;class DetallePuntoViewModel(
+&nbsp;    private val repository: GameRepository
+&nbsp;) : ViewModel() {
+&nbsp;
+&nbsp;    private val _uiState = MutableStateFlow(DetallePuntoUiState())
+&nbsp;    val uiState: StateFlow&lt;DetallePuntoUiState&gt; = _uiState.asStateFlow()
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Inicializa el estado de la pantalla según el punto seleccionado.
+&nbsp;     */
+&nbsp;    fun inicializarPunto(point: QrPoint?) {
+&nbsp;        val videoPorDefecto = VideoQrData(
+&nbsp;            titulo = &quot;Introducción a la IA en ${point?.name ?: &quot;Santiago&quot;}&quot;,
+&nbsp;            descripcion = &quot;Cápsula oficial creada por Triskeledu: Aprende conceptos fundamentales de IA.&quot;,
+&nbsp;            url = &quot;https://www.youtube.com/watch?v=dQw4w9WgXcQ&quot;,
+&nbsp;            puntosBonus = 50
+&nbsp;        )
+&nbsp;
+&nbsp;        _uiState.update {
+&nbsp;            it.copy(
+&nbsp;                qrCompletado = point?.isCompleted ?: false,
+&nbsp;                videoVisto = false,
+&nbsp;                videoData = videoPorDefecto,
+&nbsp;                mensajeEstado = null,
+&nbsp;                jugadorActualizado = null
+&nbsp;            )
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Procesa el contenido leído desde el escáner QR, actualiza SQLite y suma los +10 PTS base.
+&nbsp;     */
+&nbsp;    fun procesarEscaneoQr(
+&nbsp;        playerId: Int?,
+&nbsp;        pointId: Int?,
+&nbsp;        contenidoQr: String
+&nbsp;    ): Player? {
+&nbsp;        if (playerId == null) {
+&nbsp;            _uiState.update { it.copy(mensajeEstado = &quot;Debes iniciar sesión con un perfil para ganar puntos.&quot;) }
+&nbsp;            return null
+&nbsp;        }
+&nbsp;
+&nbsp;        val videoParseado = parsearJsonQr(contenidoQr)
+&nbsp;        val jugadorActualizado = if (pointId != null) {
+&nbsp;            repository.registrarEscaneoQr(playerId = playerId, pointId = pointId, puntosBase = 10)
+&nbsp;        } else {
+&nbsp;            repository.sumarPuntosJugador(playerId = playerId, puntos = 10)
+&nbsp;        }
+&nbsp;
+&nbsp;        _uiState.update { currentState -&gt;
+&nbsp;            currentState.copy(
+&nbsp;                qrCompletado = true,
+&nbsp;                videoData = videoParseado ?: currentState.videoData,
+&nbsp;                mensajeEstado = &quot;¡Código QR escaneado con éxito! (+10 PTS)&quot;,
+&nbsp;                jugadorActualizado = jugadorActualizado
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        return jugadorActualizado
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Otorga la bonificación extra al visualizar la cápsula educativa por primera vez.
+&nbsp;     */
+&nbsp;    fun registrarVisualizacionVideo(playerId: Int?): Player? {
+&nbsp;        val currentState = _uiState.value
+&nbsp;        val video = currentState.videoData ?: return null
+&nbsp;
+&nbsp;        // Evita otorgar puntos duplicados si el usuario vuelve a reproducir el mismo video
+&nbsp;        if (currentState.videoVisto || playerId == null) {
+&nbsp;            return null
+&nbsp;        }
+&nbsp;
+&nbsp;        val jugadorActualizado = repository.registrarVideoCompletado(
+&nbsp;            playerId = playerId,
+&nbsp;            puntosBonus = video.puntosBonus
+&nbsp;        )
+&nbsp;
+&nbsp;        _uiState.update { state -&gt;
+&nbsp;            state.copy(
+&nbsp;                videoVisto = true,
+&nbsp;                mensajeEstado = &quot;¡Ganaste +${video.puntosBonus} PTS por ver el video educativo!&quot;,
+&nbsp;                jugadorActualizado = jugadorActualizado
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        return jugadorActualizado
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Registra un mensaje de error o cancelación proveniente del escáner.
+&nbsp;     */
+&nbsp;    fun registrarErrorEscaneo(error: String) {
+&nbsp;        _uiState.update { it.copy(mensajeEstado = error) }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Deserializador seguro de JSON incluido en el código QR.
+&nbsp;     */
+&nbsp;    fun parsearJsonQr(texto: String): VideoQrData? {
+&nbsp;        return try {
+&nbsp;            val json = JSONObject(texto)
+&nbsp;            VideoQrData(
+&nbsp;                titulo = json.optString(&quot;titulo&quot;, &quot;Cápsula Educativa&quot;),
+&nbsp;                descripcion = json.optString(&quot;descripcion&quot;, &quot;Aprende sobre este punto con IA&quot;),
+&nbsp;                url = json.optString(&quot;url&quot;, &quot;&quot;),
+&nbsp;                puntosBonus = json.optInt(&quot;puntosBonus&quot;, 50)
+&nbsp;            )
+&nbsp;        } catch (e: JSONException) {
+&nbsp;            null
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-02 22:59</div>
+</div>
+</body>
+</html>

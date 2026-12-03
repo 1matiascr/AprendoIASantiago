@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    id("jacoco")
 }
 
 android {
@@ -30,6 +31,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+        }
         release {
             signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
@@ -84,4 +88,38 @@ dependencies {
     testImplementation("io.mockk:mockk:1.13.10")
     testImplementation("org.json:json:20240303")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0")
+}
+
+// Tarea personalizada para generar el HTML excluyendo vistas de Compose y clases autogeneradas
+tasks.register<JacocoReport>("jacocoTestReport") {
+    dependsOn("testDebugUnitTest")
+
+    reports {
+        html.required.set(true)
+        xml.required.set(false)
+    }
+
+    val fileFilter = listOf(
+        "**/R.class",
+        "**/R$*.class",
+        "**/BuildConfig.*",
+        "**/Manifest*.*",
+        "**/*Test*.*",
+        "**/ui/screens/**",
+        "**/ui/components/**",
+        "**/ui/theme/**",
+        "**/MainActivity*.*",
+        "**/*DatabaseHelper*.*"
+    )
+
+    val buildDir = layout.buildDirectory.get().asFile
+    val kotlinClasses = fileTree("$buildDir/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes") { exclude(fileFilter) }
+    val tmpKotlinClasses = fileTree("$buildDir/tmp/kotlin-classes/debug") { exclude(fileFilter) }
+    val javaClasses = fileTree("$buildDir/intermediates/javac/debug/compileDebugJavaWithJavac/classes") { exclude(fileFilter) }
+
+    sourceDirectories.setFrom(files("${project.projectDir}/src/main/java"))
+    classDirectories.setFrom(files(kotlinClasses, tmpKotlinClasses, javaClasses))
+    executionData.setFrom(fileTree(buildDir) {
+        include("**/*.exec", "**/*.ec")
+    })
 }

@@ -1,0 +1,324 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PlayerDatabaseHelper</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.aprendoiasantiago.data</a>
+</div>
+
+<h1>Coverage Summary for Class: PlayerDatabaseHelper (com.example.aprendoiasantiago.data)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PlayerDatabaseHelper</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/38)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/92)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PlayerDatabaseHelper$Companion</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    9,1%
+  </span>
+  <span class="absValue">
+    (1/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/38)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    1,1%
+  </span>
+  <span class="absValue">
+    (1/93)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.aprendoiasantiago.data
+&nbsp;
+&nbsp;import android.content.ContentValues
+&nbsp;import android.content.Context
+&nbsp;import android.database.sqlite.SQLiteDatabase
+&nbsp;import android.database.sqlite.SQLiteOpenHelper
+&nbsp;import com.example.aprendoiasantiago.model.Player
+&nbsp;
+<b class="nc">&nbsp;class PlayerDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {</b>
+&nbsp;
+<b class="fc">&nbsp;    companion object {</b>
+&nbsp;        private const val DATABASE_NAME = &quot;AprendoIAPlayers.db&quot;
+&nbsp;        // Incrementamos la versión a 2 para ejecutar la migración del campo avatar
+&nbsp;        private const val DATABASE_VERSION = 2
+&nbsp;        private const val TABLE_PLAYERS = &quot;players&quot;
+&nbsp;
+&nbsp;        private const val COLUMN_ID = &quot;id&quot;
+&nbsp;        private const val COLUMN_NAME = &quot;name&quot;
+&nbsp;        private const val COLUMN_ALIAS = &quot;alias&quot;
+&nbsp;        private const val COLUMN_AVATAR = &quot;avatar&quot;
+&nbsp;        private const val COLUMN_POINTS = &quot;points&quot;
+&nbsp;        private const val COLUMN_QR_COUNT = &quot;qr_count&quot;
+&nbsp;        private const val COLUMN_PASS = &quot;pass&quot;
+&nbsp;        private const val COLUMN_IS_ADMIN = &quot;is_admin&quot;
+&nbsp;        private const val COLUMN_IS_CREATOR = &quot;is_creator&quot;
+&nbsp;    }
+&nbsp;
+&nbsp;    override fun onCreate(db: SQLiteDatabase) {
+<b class="nc">&nbsp;        val createTableQuery = &quot;&quot;&quot;</b>
+&nbsp;            CREATE TABLE $TABLE_PLAYERS (
+&nbsp;                $COLUMN_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+&nbsp;                $COLUMN_NAME TEXT NOT NULL,
+&nbsp;                $COLUMN_ALIAS TEXT NOT NULL,
+&nbsp;                $COLUMN_AVATAR TEXT DEFAULT &#39;avatar_1&#39;,
+&nbsp;                $COLUMN_POINTS INTEGER DEFAULT 0,
+&nbsp;                $COLUMN_QR_COUNT INTEGER DEFAULT 0,
+&nbsp;                $COLUMN_PASS TEXT NOT NULL,
+&nbsp;                $COLUMN_IS_ADMIN INTEGER DEFAULT 0,
+&nbsp;                $COLUMN_IS_CREATOR INTEGER DEFAULT 0
+&nbsp;            )
+<b class="nc">&nbsp;        &quot;&quot;&quot;.trimIndent()</b>
+<b class="nc">&nbsp;        db.execSQL(createTableQuery)</b>
+&nbsp;
+&nbsp;        // Insertar perfiles iniciales obligatorios
+<b class="nc">&nbsp;        insertInitialPlayers(db)</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+<b class="nc">&nbsp;        if (oldVersion &lt; 2) {</b>
+&nbsp;            // Agrega la columna avatar sin borrar la base de datos existente
+<b class="nc">&nbsp;            db.execSQL(&quot;ALTER TABLE $TABLE_PLAYERS ADD COLUMN $COLUMN_AVATAR TEXT DEFAULT &#39;avatar_1&#39;&quot;)</b>
+&nbsp;        }
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private fun insertInitialPlayers(db: SQLiteDatabase) {
+<b class="nc">&nbsp;        val initialPlayers = listOf(</b>
+<b class="nc">&nbsp;            Player(1, &quot;Administrador&quot;, &quot;Admin&quot;, &quot;avatar_1&quot;, 0, 0, &quot;123&quot;, isAdmin = true),</b>
+<b class="nc">&nbsp;            Player(2, &quot;Creador de Contenido&quot;, &quot;GenCont&quot;, &quot;avatar_2&quot;, 0, 0, &quot;123&quot;, isCreator = true),</b>
+<b class="nc">&nbsp;            Player(3, &quot;Ana&quot;, &quot;AnitaA&quot;, &quot;avatar_3&quot;, 1250, 12, &quot;1234&quot;),</b>
+<b class="nc">&nbsp;            Player(4, &quot;Tomás&quot;, &quot;Tomi&quot;, &quot;avatar_4&quot;, 340, 5, &quot;1234&quot;),</b>
+<b class="nc">&nbsp;            Player(5, &quot;Sofía&quot;, &quot;Sofi&quot;, &quot;avatar_1&quot;, 960, 9, &quot;1234&quot;)</b>
+&nbsp;        )
+&nbsp;
+<b class="nc">&nbsp;        for (player in initialPlayers) {</b>
+<b class="nc">&nbsp;            val values = ContentValues().apply {</b>
+<b class="nc">&nbsp;                put(COLUMN_NAME, player.name)</b>
+<b class="nc">&nbsp;                put(COLUMN_ALIAS, player.alias)</b>
+<b class="nc">&nbsp;                put(COLUMN_AVATAR, player.avatar)</b>
+<b class="nc">&nbsp;                put(COLUMN_POINTS, player.points)</b>
+<b class="nc">&nbsp;                put(COLUMN_QR_COUNT, player.qrCount)</b>
+<b class="nc">&nbsp;                put(COLUMN_PASS, player.pass)</b>
+<b class="nc">&nbsp;                put(COLUMN_IS_ADMIN, if (player.isAdmin) 1 else 0)</b>
+<b class="nc">&nbsp;                put(COLUMN_IS_CREATOR, if (player.isCreator) 1 else 0)</b>
+<b class="nc">&nbsp;            }</b>
+<b class="nc">&nbsp;            db.insert(TABLE_PLAYERS, null, values)</b>
+&nbsp;        }
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    // OBTENER TODOS LOS JUGADORES
+&nbsp;    fun getAllPlayers(): List&lt;Player&gt; {
+<b class="nc">&nbsp;        val playersList = mutableListOf&lt;Player&gt;()</b>
+<b class="nc">&nbsp;        val db = readableDatabase</b>
+<b class="nc">&nbsp;        val cursor = db.rawQuery(&quot;SELECT * FROM $TABLE_PLAYERS&quot;, null)</b>
+&nbsp;
+<b class="nc">&nbsp;        if (cursor.moveToFirst()) {</b>
+&nbsp;            do {
+<b class="nc">&nbsp;                val player = Player(</b>
+<b class="nc">&nbsp;                    id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID)),</b>
+<b class="nc">&nbsp;                    name = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NAME)),</b>
+<b class="nc">&nbsp;                    alias = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ALIAS)),</b>
+<b class="nc">&nbsp;                    avatar = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_AVATAR)) ?: &quot;avatar_1&quot;,</b>
+<b class="nc">&nbsp;                    points = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_POINTS)),</b>
+<b class="nc">&nbsp;                    qrCount = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_QR_COUNT)),</b>
+<b class="nc">&nbsp;                    pass = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PASS)),</b>
+<b class="nc">&nbsp;                    isAdmin = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_IS_ADMIN)) == 1,</b>
+<b class="nc">&nbsp;                    isCreator = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_IS_CREATOR)) == 1</b>
+&nbsp;                )
+<b class="nc">&nbsp;                playersList.add(player)</b>
+<b class="nc">&nbsp;            } while (cursor.moveToNext())</b>
+&nbsp;        }
+&nbsp;        cursor.close()
+<b class="nc">&nbsp;        return playersList</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // INSERTAR UN NUEVO JUGADOR (Registro con soporte para avatar/URI)
+&nbsp;    fun insertPlayer(name: String, alias: String, pass: String, avatar: String = &quot;avatar_1&quot;): Boolean {
+<b class="nc">&nbsp;        val db = writableDatabase</b>
+<b class="nc">&nbsp;        val values = ContentValues().apply {</b>
+<b class="nc">&nbsp;            put(COLUMN_NAME, name)</b>
+<b class="nc">&nbsp;            put(COLUMN_ALIAS, alias)</b>
+<b class="nc">&nbsp;            put(COLUMN_PASS, pass)</b>
+<b class="nc">&nbsp;            put(COLUMN_AVATAR, avatar)</b>
+<b class="nc">&nbsp;            put(COLUMN_POINTS, 0)</b>
+<b class="nc">&nbsp;            put(COLUMN_QR_COUNT, 0)</b>
+<b class="nc">&nbsp;            put(COLUMN_IS_ADMIN, 0)</b>
+<b class="nc">&nbsp;            put(COLUMN_IS_CREATOR, 0)</b>
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        val result = db.insert(TABLE_PLAYERS, null, values)</b>
+<b class="nc">&nbsp;        return result != -1L</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // ACTUALIZAR PERFIL
+&nbsp;    fun updatePlayer(id: Int, name: String, alias: String, avatar: String? = null): Boolean {
+<b class="nc">&nbsp;        val db = writableDatabase</b>
+<b class="nc">&nbsp;        val values = ContentValues().apply {</b>
+<b class="nc">&nbsp;            put(COLUMN_NAME, name)</b>
+<b class="nc">&nbsp;            put(COLUMN_ALIAS, alias)</b>
+<b class="nc">&nbsp;            avatar?.let { put(COLUMN_AVATAR, it) }</b>
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        val result = db.update(TABLE_PLAYERS, values, &quot;$COLUMN_ID = ?&quot;, arrayOf(id.toString()))</b>
+<b class="nc">&nbsp;        return result &gt; 0</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // ELIMINAR PERFIL
+&nbsp;    fun deletePlayer(playerId: Int): Boolean {
+<b class="nc">&nbsp;        val db = writableDatabase</b>
+<b class="nc">&nbsp;        val result = db.delete(TABLE_PLAYERS, &quot;$COLUMN_ID = ?&quot;, arrayOf(playerId.toString()))</b>
+<b class="nc">&nbsp;        return result &gt; 0</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun getPlayerById(playerId: Int): Player? {
+<b class="nc">&nbsp;        val db = readableDatabase</b>
+<b class="nc">&nbsp;        val cursor = db.rawQuery(&quot;SELECT * FROM $TABLE_PLAYERS WHERE $COLUMN_ID = ?&quot;, arrayOf(playerId.toString()))</b>
+<b class="nc">&nbsp;        var player: Player? = null</b>
+&nbsp;
+<b class="nc">&nbsp;        if (cursor.moveToFirst()) {</b>
+<b class="nc">&nbsp;            player = Player(</b>
+<b class="nc">&nbsp;                id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID)),</b>
+<b class="nc">&nbsp;                name = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NAME)),</b>
+<b class="nc">&nbsp;                alias = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ALIAS)),</b>
+<b class="nc">&nbsp;                avatar = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_AVATAR)) ?: &quot;avatar_1&quot;,</b>
+<b class="nc">&nbsp;                pass = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PASS)),</b>
+<b class="nc">&nbsp;                points = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_POINTS)),</b>
+<b class="nc">&nbsp;                qrCount = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_QR_COUNT)),</b>
+<b class="nc">&nbsp;                isAdmin = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_IS_ADMIN)) == 1,</b>
+<b class="nc">&nbsp;                isCreator = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_IS_CREATOR)) == 1</b>
+&nbsp;            )
+&nbsp;        }
+&nbsp;        cursor.close()
+<b class="nc">&nbsp;        return player</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // Sumar puntos e incrementar el contador de QR en SQLite
+&nbsp;    fun addPointsToPlayer(playerId: Int, pointsToAdd: Int): Boolean {
+<b class="nc">&nbsp;        val player = getPlayerById(playerId) ?: return false</b>
+<b class="nc">&nbsp;        val db = writableDatabase</b>
+<b class="nc">&nbsp;        val values = ContentValues().apply {</b>
+<b class="nc">&nbsp;            put(COLUMN_POINTS, player.points + pointsToAdd)</b>
+<b class="nc">&nbsp;            put(COLUMN_QR_COUNT, player.qrCount + 1)</b>
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        val result = db.update(TABLE_PLAYERS, values, &quot;$COLUMN_ID = ?&quot;, arrayOf(playerId.toString()))</b>
+<b class="nc">&nbsp;        return result &gt; 0</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-02 22:59</div>
+</div>
+</body>
+</html>

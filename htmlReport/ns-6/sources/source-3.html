@@ -1,0 +1,592 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DetallePuntoScreenKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.aprendoiasantiago.ui.screens</a>
+</div>
+
+<h1>Coverage Summary for Class: DetallePuntoScreenKt (com.example.aprendoiasantiago.ui.screens)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DetallePuntoScreenKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/21)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/72)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/271)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">DetallePuntoScreenKt$DetallePuntoScreen$1$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/72)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/272)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.aprendoiasantiago.ui.screens
+&nbsp;
+&nbsp;import android.content.Context
+&nbsp;import android.widget.Toast
+&nbsp;import androidx.compose.foundation.Image
+&nbsp;import androidx.compose.foundation.background
+&nbsp;import androidx.compose.foundation.layout.*
+&nbsp;import androidx.compose.foundation.rememberScrollState
+&nbsp;import androidx.compose.foundation.shape.RoundedCornerShape
+&nbsp;import androidx.compose.foundation.verticalScroll
+&nbsp;import androidx.compose.material.icons.Icons
+&nbsp;import androidx.compose.material.icons.automirrored.filled.ArrowBack
+&nbsp;import androidx.compose.material.icons.filled.CheckCircle
+&nbsp;import androidx.compose.material.icons.filled.EmojiEvents
+&nbsp;import androidx.compose.material.icons.filled.LocationOn
+&nbsp;import androidx.compose.material.icons.filled.PlayCircle
+&nbsp;import androidx.compose.material.icons.filled.QrCodeScanner
+&nbsp;import androidx.compose.material3.*
+&nbsp;import androidx.compose.runtime.*
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.draw.clip
+&nbsp;import androidx.compose.ui.graphics.Brush
+&nbsp;import androidx.compose.ui.graphics.Color
+&nbsp;import androidx.compose.ui.layout.ContentScale
+&nbsp;import androidx.compose.ui.platform.LocalContext
+&nbsp;import androidx.compose.ui.platform.LocalUriHandler
+&nbsp;import androidx.compose.ui.res.painterResource
+&nbsp;import androidx.compose.ui.text.font.FontWeight
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import androidx.compose.ui.unit.sp
+&nbsp;import coil.compose.AsyncImage
+&nbsp;import com.example.aprendoiasantiago.R
+&nbsp;import com.example.aprendoiasantiago.data.GameRepository
+&nbsp;import com.example.aprendoiasantiago.data.MapDatabaseHelper
+&nbsp;import com.example.aprendoiasantiago.data.PlayerDatabaseHelper
+&nbsp;import com.example.aprendoiasantiago.model.Player
+&nbsp;import com.example.aprendoiasantiago.model.QrPoint
+&nbsp;import com.example.aprendoiasantiago.ui.viewmodels.DetallePuntoViewModel
+&nbsp;import com.google.mlkit.vision.barcode.common.Barcode
+&nbsp;import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
+&nbsp;import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
+&nbsp;
+&nbsp;// Modelo de datos para las cápsulas aprendidas vía QR o asignadas por el Creador
+&nbsp;data class VideoQrData(
+&nbsp;    val titulo: String,
+&nbsp;    val descripcion: String,
+&nbsp;    val url: String,
+&nbsp;    val puntosBonus: Int = 50
+&nbsp;)
+&nbsp;
+&nbsp;@OptIn(ExperimentalMaterial3Api::class)
+&nbsp;@Composable
+&nbsp;fun DetallePuntoScreen(
+&nbsp;    point: QrPoint?,
+&nbsp;    activePlayer: Player?,
+&nbsp;    onNavigateBack: () -&gt; Unit,
+&nbsp;    onPointCompleted: (Player) -&gt; Unit
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    val context = LocalContext.current</b>
+<b class="nc">&nbsp;    val uriHandler = LocalUriHandler.current</b>
+&nbsp;
+&nbsp;    // Instancia del ViewModel conectado al Repository
+<b class="nc">&nbsp;    val viewModel = remember {</b>
+<b class="nc">&nbsp;        val repository = GameRepository(</b>
+<b class="nc">&nbsp;            playerDb = PlayerDatabaseHelper(context),</b>
+<b class="nc">&nbsp;            mapDb = MapDatabaseHelper(context)</b>
+&nbsp;        )
+<b class="nc">&nbsp;        DetallePuntoViewModel(repository)</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    val uiState by viewModel.uiState.collectAsState()</b>
+&nbsp;
+&nbsp;    // Inicializa el estado cuando cambia el punto seleccionado
+<b class="nc">&nbsp;    LaunchedEffect(point) {</b>
+<b class="nc">&nbsp;        viewModel.inicializarPunto(point)</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    val nombre = point?.name ?: &quot;Punto Turístico&quot;</b>
+<b class="nc">&nbsp;    val descripcionPunto = point?.description</b>
+<b class="nc">&nbsp;        ?: &quot;Escanea el código QR en el lugar para desbloquear el contenido educativo y ganar experiencia.&quot;</b>
+<b class="nc">&nbsp;    val distancia = point?.distanceMeters ?: 0</b>
+&nbsp;
+<b class="nc">&nbsp;    Box(modifier = Modifier.fillMaxSize()) {</b>
+<b class="nc">&nbsp;        Image(</b>
+<b class="nc">&nbsp;            painter = painterResource(id = R.drawable.fondo_santiago),</b>
+<b class="nc">&nbsp;            contentDescription = null,</b>
+<b class="nc">&nbsp;            modifier = Modifier.fillMaxSize(),</b>
+<b class="nc">&nbsp;            contentScale = ContentScale.Crop</b>
+&nbsp;        )
+&nbsp;
+<b class="nc">&nbsp;        Box(</b>
+<b class="nc">&nbsp;            modifier = Modifier</b>
+<b class="nc">&nbsp;                .fillMaxSize()</b>
+<b class="nc">&nbsp;                .background(</b>
+<b class="nc">&nbsp;                    Brush.verticalGradient(</b>
+<b class="nc">&nbsp;                        colors = listOf(</b>
+<b class="nc">&nbsp;                            Color.Black.copy(alpha = 0.65f),</b>
+<b class="nc">&nbsp;                            Color.Black.copy(alpha = 0.85f)</b>
+&nbsp;                        )
+&nbsp;                    )
+&nbsp;                )
+&nbsp;        )
+&nbsp;
+<b class="nc">&nbsp;        Scaffold(</b>
+<b class="nc">&nbsp;            containerColor = Color.Transparent,</b>
+<b class="nc">&nbsp;            topBar = {</b>
+<b class="nc">&nbsp;                TopAppBar(</b>
+&nbsp;                    title = { Text(&quot;6. Detalle del Punto&quot;, fontWeight = FontWeight.Bold, color = Color.White) },
+<b class="nc">&nbsp;                    navigationIcon = {</b>
+<b class="nc">&nbsp;                        IconButton(onClick = onNavigateBack) {</b>
+&nbsp;                            Icon(
+&nbsp;                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+&nbsp;                                contentDescription = &quot;Volver&quot;,
+&nbsp;                                tint = Color.White
+&nbsp;                            )
+&nbsp;                        }
+&nbsp;                    },
+<b class="nc">&nbsp;                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)</b>
+&nbsp;                )
+&nbsp;            }
+<b class="nc">&nbsp;        ) { innerPadding -&gt;</b>
+<b class="nc">&nbsp;            Column(</b>
+<b class="nc">&nbsp;                modifier = Modifier</b>
+<b class="nc">&nbsp;                    .fillMaxSize()</b>
+<b class="nc">&nbsp;                    .padding(innerPadding)</b>
+<b class="nc">&nbsp;                    .verticalScroll(rememberScrollState())</b>
+<b class="nc">&nbsp;                    .padding(16.dp),</b>
+<b class="nc">&nbsp;                verticalArrangement = Arrangement.spacedBy(16.dp)</b>
+&nbsp;            ) {
+&nbsp;                // 1. Tarjeta de Información Principal con soporte para Imágenes Locales y Web
+<b class="nc">&nbsp;                Card(</b>
+<b class="nc">&nbsp;                    shape = RoundedCornerShape(16.dp),</b>
+<b class="nc">&nbsp;                    colors = CardDefaults.cardColors(</b>
+<b class="nc">&nbsp;                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.95f)</b>
+&nbsp;                    ),
+<b class="nc">&nbsp;                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),</b>
+<b class="nc">&nbsp;                    modifier = Modifier.fillMaxWidth()</b>
+<b class="nc">&nbsp;                ) {</b>
+<b class="nc">&nbsp;                    Column {</b>
+<b class="nc">&nbsp;                        if (!point?.imageUrl.isNullOrBlank()) {</b>
+<b class="nc">&nbsp;                            LocationImageView(</b>
+<b class="nc">&nbsp;                                imageUrl = point!!.imageUrl,</b>
+<b class="nc">&nbsp;                                contentDescription = point.name</b>
+&nbsp;                            )
+&nbsp;                        }
+&nbsp;
+<b class="nc">&nbsp;                        Column(modifier = Modifier.padding(20.dp)) {</b>
+<b class="nc">&nbsp;                            Row(</b>
+<b class="nc">&nbsp;                                modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                                horizontalArrangement = Arrangement.SpaceBetween,</b>
+<b class="nc">&nbsp;                                verticalAlignment = Alignment.CenterVertically</b>
+&nbsp;                            ) {
+<b class="nc">&nbsp;                                Text(</b>
+<b class="nc">&nbsp;                                    text = nombre,</b>
+<b class="nc">&nbsp;                                    fontSize = 22.sp,</b>
+<b class="nc">&nbsp;                                    fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                                    modifier = Modifier.weight(1f)</b>
+&nbsp;                                )
+&nbsp;
+<b class="nc">&nbsp;                                Surface(</b>
+<b class="nc">&nbsp;                                    color = if (uiState.qrCompletado) Color(0xFFE8F5E9) else Color(0xFFFFF3E0),</b>
+<b class="nc">&nbsp;                                    shape = RoundedCornerShape(12.dp)</b>
+<b class="nc">&nbsp;                                ) {</b>
+<b class="nc">&nbsp;                                    Row(</b>
+<b class="nc">&nbsp;                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),</b>
+<b class="nc">&nbsp;                                        verticalAlignment = Alignment.CenterVertically</b>
+&nbsp;                                    ) {
+<b class="nc">&nbsp;                                        Icon(</b>
+<b class="nc">&nbsp;                                            imageVector = if (uiState.qrCompletado) Icons.Default.CheckCircle else Icons.Default.LocationOn,</b>
+<b class="nc">&nbsp;                                            contentDescription = null,</b>
+<b class="nc">&nbsp;                                            tint = if (uiState.qrCompletado) Color(0xFF2E7D32) else Color(0xFFE65100),</b>
+<b class="nc">&nbsp;                                            modifier = Modifier.size(16.dp)</b>
+&nbsp;                                        )
+<b class="nc">&nbsp;                                        Spacer(modifier = Modifier.width(4.dp))</b>
+<b class="nc">&nbsp;                                        Text(</b>
+<b class="nc">&nbsp;                                            text = if (uiState.qrCompletado) &quot;Completado&quot; else &quot;Pendiente&quot;,</b>
+<b class="nc">&nbsp;                                            fontSize = 12.sp,</b>
+<b class="nc">&nbsp;                                            fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                                            color = if (uiState.qrCompletado) Color(0xFF2E7D32) else Color(0xFFE65100)</b>
+&nbsp;                                        )
+<b class="nc">&nbsp;                                    }</b>
+&nbsp;                                }
+<b class="nc">&nbsp;                            }</b>
+&nbsp;
+<b class="nc">&nbsp;                            Spacer(modifier = Modifier.height(8.dp))</b>
+&nbsp;
+<b class="nc">&nbsp;                            Row(verticalAlignment = Alignment.CenterVertically) {</b>
+<b class="nc">&nbsp;                                Icon(</b>
+<b class="nc">&nbsp;                                    imageVector = Icons.Default.LocationOn,</b>
+<b class="nc">&nbsp;                                    contentDescription = null,</b>
+<b class="nc">&nbsp;                                    tint = MaterialTheme.colorScheme.primary,</b>
+<b class="nc">&nbsp;                                    modifier = Modifier.size(18.dp)</b>
+&nbsp;                                )
+<b class="nc">&nbsp;                                Spacer(modifier = Modifier.width(4.dp))</b>
+<b class="nc">&nbsp;                                Text(</b>
+<b class="nc">&nbsp;                                    text = &quot;A $distancia metros de tu ubicación&quot;,</b>
+<b class="nc">&nbsp;                                    fontSize = 13.sp,</b>
+<b class="nc">&nbsp;                                    color = MaterialTheme.colorScheme.onSurfaceVariant</b>
+&nbsp;                                )
+<b class="nc">&nbsp;                            }</b>
+&nbsp;
+<b class="nc">&nbsp;                            Spacer(modifier = Modifier.height(12.dp))</b>
+<b class="nc">&nbsp;                            Text(</b>
+<b class="nc">&nbsp;                                text = descripcionPunto,</b>
+<b class="nc">&nbsp;                                fontSize = 14.sp,</b>
+<b class="nc">&nbsp;                                color = MaterialTheme.colorScheme.onSurface,</b>
+<b class="nc">&nbsp;                                lineHeight = 20.sp</b>
+&nbsp;                            )
+<b class="nc">&nbsp;                        }</b>
+<b class="nc">&nbsp;                    }</b>
+&nbsp;                }
+&nbsp;
+&nbsp;                // 2. Tarjeta de Recompensas
+<b class="nc">&nbsp;                Card(</b>
+<b class="nc">&nbsp;                    colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF8E1).copy(alpha = 0.95f)),</b>
+<b class="nc">&nbsp;                    shape = RoundedCornerShape(16.dp),</b>
+<b class="nc">&nbsp;                    modifier = Modifier.fillMaxWidth()</b>
+<b class="nc">&nbsp;                ) {</b>
+<b class="nc">&nbsp;                    Column(modifier = Modifier.padding(16.dp)) {</b>
+<b class="nc">&nbsp;                        Row(verticalAlignment = Alignment.CenterVertically) {</b>
+<b class="nc">&nbsp;                            Icon(</b>
+<b class="nc">&nbsp;                                imageVector = Icons.Default.EmojiEvents,</b>
+<b class="nc">&nbsp;                                contentDescription = null,</b>
+<b class="nc">&nbsp;                                tint = Color(0xFFFFA000),</b>
+<b class="nc">&nbsp;                                modifier = Modifier.size(32.dp)</b>
+&nbsp;                            )
+<b class="nc">&nbsp;                            Spacer(modifier = Modifier.width(12.dp))</b>
+<b class="nc">&nbsp;                            Column {</b>
+<b class="nc">&nbsp;                                Text(</b>
+<b class="nc">&nbsp;                                    text = &quot;Recompensas Disponibles&quot;,</b>
+<b class="nc">&nbsp;                                    fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                                    color = Color(0xFF5D4037)</b>
+&nbsp;                                )
+<b class="nc">&nbsp;                                Text(</b>
+<b class="nc">&nbsp;                                    text = &quot;• Escaneo QR: +10 pts\n• Cápsula de Video: +${uiState.videoData?.puntosBonus ?: 50} pts extra\n• Selfie Turística: +100 pts extra&quot;,</b>
+<b class="nc">&nbsp;                                    fontSize = 12.sp,</b>
+<b class="nc">&nbsp;                                    color = Color(0xFF795548)</b>
+&nbsp;                                )
+<b class="nc">&nbsp;                            }</b>
+<b class="nc">&nbsp;                        }</b>
+<b class="nc">&nbsp;                    }</b>
+&nbsp;                }
+&nbsp;
+&nbsp;                // 3. Tarjeta de Cápsula Educativa (Creador de Contenido)
+<b class="nc">&nbsp;                uiState.videoData?.let { video -&gt;</b>
+<b class="nc">&nbsp;                    Card(</b>
+<b class="nc">&nbsp;                        shape = RoundedCornerShape(16.dp),</b>
+<b class="nc">&nbsp;                        colors = CardDefaults.cardColors(</b>
+<b class="nc">&nbsp;                            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.95f)</b>
+&nbsp;                        ),
+<b class="nc">&nbsp;                        modifier = Modifier.fillMaxWidth()</b>
+<b class="nc">&nbsp;                    ) {</b>
+<b class="nc">&nbsp;                        Column(modifier = Modifier.padding(16.dp)) {</b>
+<b class="nc">&nbsp;                            Row(</b>
+<b class="nc">&nbsp;                                modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                                horizontalArrangement = Arrangement.SpaceBetween,</b>
+<b class="nc">&nbsp;                                verticalAlignment = Alignment.CenterVertically</b>
+&nbsp;                            ) {
+<b class="nc">&nbsp;                                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {</b>
+<b class="nc">&nbsp;                                    Icon(</b>
+<b class="nc">&nbsp;                                        imageVector = Icons.Default.PlayCircle,</b>
+<b class="nc">&nbsp;                                        contentDescription = null,</b>
+<b class="nc">&nbsp;                                        tint = MaterialTheme.colorScheme.primary,</b>
+<b class="nc">&nbsp;                                        modifier = Modifier.size(28.dp)</b>
+&nbsp;                                    )
+<b class="nc">&nbsp;                                    Spacer(modifier = Modifier.width(8.dp))</b>
+<b class="nc">&nbsp;                                    Text(</b>
+<b class="nc">&nbsp;                                        text = video.titulo,</b>
+<b class="nc">&nbsp;                                        fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                                        fontSize = 15.sp,</b>
+<b class="nc">&nbsp;                                        color = MaterialTheme.colorScheme.onPrimaryContainer</b>
+&nbsp;                                    )
+<b class="nc">&nbsp;                                }</b>
+&nbsp;
+<b class="nc">&nbsp;                                Surface(</b>
+<b class="nc">&nbsp;                                    color = MaterialTheme.colorScheme.primary,</b>
+<b class="nc">&nbsp;                                    shape = RoundedCornerShape(8.dp)</b>
+<b class="nc">&nbsp;                                ) {</b>
+<b class="nc">&nbsp;                                    Text(</b>
+<b class="nc">&nbsp;                                        text = &quot;+${video.puntosBonus} PTS&quot;,</b>
+<b class="nc">&nbsp;                                        fontSize = 11.sp,</b>
+<b class="nc">&nbsp;                                        fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                                        color = Color.White,</b>
+<b class="nc">&nbsp;                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)</b>
+&nbsp;                                    )
+&nbsp;                                }
+<b class="nc">&nbsp;                            }</b>
+&nbsp;
+<b class="nc">&nbsp;                            Spacer(modifier = Modifier.height(8.dp))</b>
+<b class="nc">&nbsp;                            Text(</b>
+<b class="nc">&nbsp;                                text = video.descripcion,</b>
+<b class="nc">&nbsp;                                fontSize = 13.sp,</b>
+<b class="nc">&nbsp;                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)</b>
+&nbsp;                            )
+&nbsp;
+<b class="nc">&nbsp;                            Spacer(modifier = Modifier.height(14.dp))</b>
+&nbsp;
+&nbsp;                            // Botón de reproducción delegado al ViewModel
+<b class="nc">&nbsp;                            Button(</b>
+<b class="nc">&nbsp;                                onClick = {</b>
+<b class="nc">&nbsp;                                    if (video.url.isNotEmpty()) {</b>
+<b class="nc">&nbsp;                                        uriHandler.openUri(video.url)</b>
+&nbsp;                                    }
+<b class="nc">&nbsp;                                    val updatedPlayer = viewModel.registrarVisualizacionVideo(activePlayer?.id)</b>
+<b class="nc">&nbsp;                                    if (updatedPlayer != null) {</b>
+<b class="nc">&nbsp;                                        Toast.makeText(</b>
+<b class="nc">&nbsp;                                            context,</b>
+<b class="nc">&nbsp;                                            &quot;¡Ganaste +${video.puntosBonus} PTS por ver el video educativo!&quot;,</b>
+<b class="nc">&nbsp;                                            Toast.LENGTH_LONG</b>
+<b class="nc">&nbsp;                                        ).show()</b>
+<b class="nc">&nbsp;                                        onPointCompleted(updatedPlayer)</b>
+&nbsp;                                    }
+&nbsp;                                },
+<b class="nc">&nbsp;                                modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                                shape = RoundedCornerShape(12.dp)</b>
+<b class="nc">&nbsp;                            ) {</b>
+<b class="nc">&nbsp;                                Icon(Icons.Default.PlayCircle, contentDescription = null)</b>
+<b class="nc">&nbsp;                                Spacer(modifier = Modifier.width(8.dp))</b>
+<b class="nc">&nbsp;                                Text(</b>
+<b class="nc">&nbsp;                                    text = if (uiState.videoVisto) &quot;▶ Ver Cápsula de Nuevo (Puntos Recibidos)&quot; else &quot;▶ Reproducir Video (+${video.puntosBonus} Puntos Extra)&quot;,</b>
+<b class="nc">&nbsp;                                    fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                                    fontSize = 13.sp</b>
+&nbsp;                                )
+&nbsp;                            }
+<b class="nc">&nbsp;                        }</b>
+&nbsp;                    }
+<b class="nc">&nbsp;                }</b>
+&nbsp;
+<b class="nc">&nbsp;                uiState.mensajeEstado?.let { msg -&gt;</b>
+<b class="nc">&nbsp;                    Text(</b>
+<b class="nc">&nbsp;                        text = msg,</b>
+<b class="nc">&nbsp;                        color = Color.White,</b>
+<b class="nc">&nbsp;                        fontSize = 13.sp,</b>
+<b class="nc">&nbsp;                        fontWeight = FontWeight.Medium</b>
+&nbsp;                    )
+<b class="nc">&nbsp;                }</b>
+&nbsp;
+&nbsp;                // 4. Botón de Escaneo QR delegado al ViewModel
+<b class="nc">&nbsp;                Button(</b>
+<b class="nc">&nbsp;                    onClick = {</b>
+<b class="nc">&nbsp;                        if (activePlayer != null) {</b>
+<b class="nc">&nbsp;                            escanearCodigoQr(</b>
+<b class="nc">&nbsp;                                context = context,</b>
+&nbsp;                                alLeer = { contenidoQr -&gt;
+<b class="nc">&nbsp;                                    val playerActualizado = viewModel.procesarEscaneoQr(</b>
+<b class="nc">&nbsp;                                        playerId = activePlayer.id,</b>
+<b class="nc">&nbsp;                                        pointId = point?.id,</b>
+<b class="nc">&nbsp;                                        contenidoQr = contenidoQr</b>
+&nbsp;                                    )
+<b class="nc">&nbsp;                                    if (playerActualizado != null) {</b>
+<b class="nc">&nbsp;                                        onPointCompleted(playerActualizado)</b>
+&nbsp;                                    }
+&nbsp;                                },
+&nbsp;                                alFallar = { error -&gt;
+<b class="nc">&nbsp;                                    viewModel.registrarErrorEscaneo(error)</b>
+&nbsp;                                }
+&nbsp;                            )
+&nbsp;                        } else {
+<b class="nc">&nbsp;                            Toast.makeText(context, &quot;Debes iniciar sesión con un perfil&quot;, Toast.LENGTH_SHORT).show()</b>
+&nbsp;                        }
+&nbsp;                    },
+<b class="nc">&nbsp;                    modifier = Modifier</b>
+<b class="nc">&nbsp;                        .fillMaxWidth()</b>
+<b class="nc">&nbsp;                        .height(50.dp),</b>
+<b class="nc">&nbsp;                    shape = RoundedCornerShape(14.dp),</b>
+<b class="nc">&nbsp;                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)</b>
+<b class="nc">&nbsp;                ) {</b>
+<b class="nc">&nbsp;                    Icon(</b>
+<b class="nc">&nbsp;                        imageVector = Icons.Default.QrCodeScanner,</b>
+<b class="nc">&nbsp;                        contentDescription = null</b>
+&nbsp;                    )
+<b class="nc">&nbsp;                    Spacer(modifier = Modifier.width(8.dp))</b>
+<b class="nc">&nbsp;                    Text(</b>
+<b class="nc">&nbsp;                        text = if (uiState.qrCompletado) &quot;Volver a Escanear QR (+10 PTS)&quot; else &quot;Escanear Código QR (+10 PTS)&quot;,</b>
+<b class="nc">&nbsp;                        fontSize = 15.sp,</b>
+<b class="nc">&nbsp;                        fontWeight = FontWeight.Bold,</b>
+<b class="nc">&nbsp;                        color = Color.White</b>
+&nbsp;                    )
+&nbsp;                }
+<b class="nc">&nbsp;            }</b>
+&nbsp;        }
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;// Componente para resolver si la imagen proviene de res/drawable/ o de una URL web
+&nbsp;@Composable
+<b class="nc">&nbsp;fun LocationImageView(imageUrl: String, contentDescription: String?) {</b>
+<b class="nc">&nbsp;    val context = LocalContext.current</b>
+&nbsp;
+<b class="nc">&nbsp;    val drawableResId = remember(imageUrl) {</b>
+<b class="nc">&nbsp;        if (imageUrl.isNotBlank() &amp;&amp; !imageUrl.startsWith(&quot;http&quot;)) {</b>
+<b class="nc">&nbsp;            context.resources.getIdentifier(imageUrl, &quot;drawable&quot;, context.packageName)</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            0</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    if (drawableResId != 0) {</b>
+<b class="nc">&nbsp;        Image(</b>
+<b class="nc">&nbsp;            painter = painterResource(id = drawableResId),</b>
+<b class="nc">&nbsp;            contentDescription = contentDescription,</b>
+<b class="nc">&nbsp;            modifier = Modifier</b>
+<b class="nc">&nbsp;                .fillMaxWidth()</b>
+<b class="nc">&nbsp;                .height(180.dp)</b>
+<b class="nc">&nbsp;                .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)),</b>
+<b class="nc">&nbsp;            contentScale = ContentScale.Crop</b>
+&nbsp;        )
+<b class="nc">&nbsp;    } else if (imageUrl.startsWith(&quot;http&quot;)) {</b>
+<b class="nc">&nbsp;        AsyncImage(</b>
+<b class="nc">&nbsp;            model = imageUrl,</b>
+<b class="nc">&nbsp;            contentDescription = contentDescription,</b>
+<b class="nc">&nbsp;            modifier = Modifier</b>
+<b class="nc">&nbsp;                .fillMaxWidth()</b>
+<b class="nc">&nbsp;                .height(180.dp)</b>
+<b class="nc">&nbsp;                .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)),</b>
+<b class="nc">&nbsp;            contentScale = ContentScale.Crop</b>
+&nbsp;        )
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;private fun escanearCodigoQr(
+&nbsp;    context: Context,
+&nbsp;    alLeer: (String) -&gt; Unit,
+&nbsp;    alFallar: (String) -&gt; Unit
+&nbsp;) {
+<b class="nc">&nbsp;    val opciones = GmsBarcodeScannerOptions.Builder()</b>
+<b class="nc">&nbsp;        .setBarcodeFormats(Barcode.FORMAT_QR_CODE)</b>
+<b class="nc">&nbsp;        .build()</b>
+&nbsp;
+<b class="nc">&nbsp;    GmsBarcodeScanning.getClient(context, opciones)</b>
+<b class="nc">&nbsp;        .startScan()</b>
+<b class="nc">&nbsp;        .addOnSuccessListener { codigo -&gt;</b>
+<b class="nc">&nbsp;            alLeer(codigo.rawValue ?: &quot;&quot;)</b>
+&nbsp;        }
+<b class="nc">&nbsp;        .addOnCanceledListener {</b>
+<b class="nc">&nbsp;            alFallar(&quot;Escaneo cancelado.&quot;)</b>
+&nbsp;        }
+<b class="nc">&nbsp;        .addOnFailureListener { e -&gt;</b>
+<b class="nc">&nbsp;            alFallar(&quot;Error al escanear: ${e.localizedMessage}&quot;)</b>
+&nbsp;        }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-02 22:59</div>
+</div>
+</body>
+</html>

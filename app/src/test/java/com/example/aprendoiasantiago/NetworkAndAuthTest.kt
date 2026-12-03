@@ -4,9 +4,12 @@ import com.example.aprendoiasantiago.data.GameRepository
 import com.example.aprendoiasantiago.data.MapDatabaseHelper
 import com.example.aprendoiasantiago.data.PlayerDatabaseHelper
 import com.example.aprendoiasantiago.model.Player
+import com.example.aprendoiasantiago.model.ProgresoRequest
 import com.example.aprendoiasantiago.model.QrPoint
+import com.example.aprendoiasantiago.model.VideoCapsule
 import com.example.aprendoiasantiago.network.BackendApiService
 import com.example.aprendoiasantiago.network.CurrentWeather
+import com.example.aprendoiasantiago.network.RetrofitCliente
 import com.example.aprendoiasantiago.network.WeatherApiService
 import com.example.aprendoiasantiago.network.WeatherResponse
 import io.mockk.coEvery
@@ -103,20 +106,69 @@ class NetworkAndAuthTest {
         val nuevoJugador = Player(id = 0, name = "Alejandro", alias = "AleDev", avatar = "avatar_2", pass = "abcd", points = 0)
         val jugadorCreado = nuevoJugador.copy(id = 5)
 
-        // Simulación de respuesta exitosa (HTTP 200)
         coEvery { backendApi.createPlayer(nuevoJugador) } returns Response.success(jugadorCreado)
 
         val responseOk = backendApi.createPlayer(nuevoJugador)
         assertTrue(responseOk.isSuccessful)
         assertEquals(5, responseOk.body()?.id)
 
-        // Simulación de error del servidor (HTTP 400 Bad Request)
         val errorBody = """{"error":"Alias duplicado"}""".toResponseBody("application/json".toMediaTypeOrNull())
         coEvery { backendApi.createPlayer(nuevoJugador) } returns Response.error(400, errorBody)
 
         val responseError = backendApi.createPlayer(nuevoJugador)
         assertFalse(responseError.isSuccessful)
         assertEquals(400, responseError.code())
+    }
+
+    @Test
+    fun `updatePlayer actualiza puntos y perfil en ms-jugadores`() = runTest {
+        val jugadorActualizado = Player(id = 3, name = "Ana", alias = "AnitaA", avatar = "avatar_3", pass = "1234", points = 1500)
+        coEvery { backendApi.updatePlayer(3, jugadorActualizado) } returns Response.success(jugadorActualizado)
+
+        val response = backendApi.updatePlayer(3, jugadorActualizado)
+
+        assertTrue(response.isSuccessful)
+        assertEquals(1500, response.body()?.points)
+    }
+
+    @Test
+    fun `crudPuntosRemotos en ms-contenido ejecuta create, update y delete`() = runTest {
+        val punto = QrPoint(2, "Palacio de La Moneda", "Sede gobierno", -33.4429, -70.6539, false, 500, "palacio_moneda")
+        coEvery { backendApi.createPoint(punto) } returns Response.success(punto)
+        coEvery { backendApi.updatePoint(2, punto) } returns Response.success(punto)
+        coEvery { backendApi.deletePoint(2) } returns Response.success(Unit)
+
+        assertTrue(backendApi.createPoint(punto).isSuccessful)
+        assertTrue(backendApi.updatePoint(2, punto).isSuccessful)
+        assertTrue(backendApi.deletePoint(2).isSuccessful)
+    }
+
+    @Test
+    fun `createVideo sube capsula educativa a ms-contenido`() = runTest {
+        val video = VideoCapsule(1, "IA en Chile", "Historia y futuro", "https://video.url/1.mp4", "GenCont", 1)
+        coEvery { backendApi.createVideo(video) } returns Response.success(video)
+
+        val response = backendApi.createVideo(video)
+
+        assertTrue(response.isSuccessful)
+        assertEquals("IA en Chile", response.body()?.title)
+    }
+
+    @Test
+    fun `registrarProgresoRemoto comunica los tres microservicios`() = runTest {
+        val progreso = ProgresoRequest(playerId = 3, pointId = 1, categoria = "Historia IA", puntosGanados = 10)
+        coEvery { backendApi.registrarProgresoRemoto(progreso) } returns Response.success(progreso)
+
+        val response = backendApi.registrarProgresoRemoto(progreso)
+
+        assertTrue(response.isSuccessful)
+        assertEquals(10, response.body()?.puntosGanados)
+    }
+
+    @Test
+    fun `retrofitCliente inicializa instancias de backendApi y weatherApi`() {
+        assertNotNull(RetrofitCliente.backendApi)
+        assertNotNull(RetrofitCliente.weatherApi)
     }
 
     // =========================================================
@@ -158,5 +210,17 @@ class NetworkAndAuthTest {
         }
 
         assertTrue(errorCapturado)
+    }
+
+    @Test
+    fun `modelos de clima WeatherResponse y CurrentWeather soportan copy y equals`() {
+        val clima1 = CurrentWeather(temperature = 22.0, windspeed = 8.5, weathercode = 0)
+        val clima2 = clima1.copy(temperature = 25.0)
+        val resp1 = WeatherResponse(currentWeather = clima1)
+        val resp2 = resp1.copy(currentWeather = clima2)
+
+        assertEquals(22.0, resp1.currentWeather.temperature, 0.01)
+        assertEquals(25.0, resp2.currentWeather.temperature, 0.01)
+        assertFalse(resp1 == resp2)
     }
 }

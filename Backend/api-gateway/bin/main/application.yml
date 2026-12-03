@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: ms-jugadores
+              uri: lb://ms-jugadores
+              predicates:
+                - Path=/api/players/**
+            - id: ms-contenido
+              uri: lb://ms-contenido
+              predicates:
+                - Path=/api/points/**,/api/videos/**
+            - id: ms-progreso
+              uri: lb://ms-progreso
+              predicates:
+                - Path=/api/progress/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/

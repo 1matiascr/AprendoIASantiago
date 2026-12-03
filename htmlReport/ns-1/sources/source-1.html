@@ -1,0 +1,356 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MainActivity</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.aprendoiasantiago</a>
+</div>
+
+<h1>Coverage Summary for Class: MainActivity (com.example.aprendoiasantiago)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MainActivity</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.aprendoiasantiago
+&nbsp;
+&nbsp;import android.os.Bundle
+&nbsp;import androidx.activity.ComponentActivity
+&nbsp;import androidx.activity.compose.BackHandler
+&nbsp;import androidx.activity.compose.setContent
+&nbsp;import androidx.compose.foundation.layout.*
+&nbsp;import androidx.compose.material3.*
+&nbsp;import androidx.compose.runtime.*
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.platform.LocalContext
+&nbsp;import androidx.compose.ui.text.font.FontWeight
+&nbsp;import androidx.compose.ui.text.style.TextAlign
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import com.example.aprendoiasantiago.model.Player
+&nbsp;import com.example.aprendoiasantiago.model.QrPoint
+&nbsp;import com.example.aprendoiasantiago.network.RetrofitCliente
+&nbsp;import com.example.aprendoiasantiago.ui.screens.*
+&nbsp;import com.example.aprendoiasantiago.ui.theme.AprendoIASantiagoTheme
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;
+<b class="nc">&nbsp;class MainActivity : ComponentActivity() {</b>
+&nbsp;    override fun onCreate(savedInstanceState: Bundle?) {
+<b class="nc">&nbsp;        super.onCreate(savedInstanceState)</b>
+<b class="nc">&nbsp;        setContent {</b>
+&nbsp;            AprendoIASantiagoTheme {
+&nbsp;                Surface(
+&nbsp;                    modifier = Modifier.fillMaxSize(),
+&nbsp;                    color = MaterialTheme.colorScheme.background
+&nbsp;                ) {
+&nbsp;                    BackendConnectionGate {
+&nbsp;                        AppNavigation()
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;fun BackendConnectionGate(content: @Composable () -&gt; Unit) {
+&nbsp;    var estadoConexion by remember { mutableStateOf(&quot;CARGANDO&quot;) } // &quot;CARGANDO&quot;, &quot;CONECTADO&quot;, &quot;ERROR&quot;
+&nbsp;    var detalleError by remember { mutableStateOf(&quot;&quot;) }
+&nbsp;    val scope = rememberCoroutineScope()
+&nbsp;
+&nbsp;    fun verificarServidor() {
+&nbsp;        estadoConexion = &quot;CARGANDO&quot;
+&nbsp;        scope.launch {
+&nbsp;            try {
+&nbsp;                // Si el Gateway o alguno de los 2 microservicios está caído, Retrofit lanzará una excepción aquí
+&nbsp;                RetrofitCliente.backendApi.getPlayers()
+&nbsp;                RetrofitCliente.backendApi.getPoints()
+&nbsp;                estadoConexion = &quot;CONECTADO&quot;
+&nbsp;            } catch (e: retrofit2.HttpException) {
+&nbsp;                detalleError = &quot;Uno de los microservicios respondió con error HTTP ${e.code()}.\nVerifica que api-gateway, ms-jugadores y ms-contenido estén activos.&quot;
+&nbsp;                estadoConexion = &quot;ERROR&quot;
+&nbsp;            } catch (e: Exception) {
+&nbsp;                detalleError = &quot;No se pudo conectar al servidor Backend (puerto 8080).\nEnciende los microservicios en Spring Boot e intenta nuevamente.&quot;
+&nbsp;                estadoConexion = &quot;ERROR&quot;
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    LaunchedEffect(Unit) {
+&nbsp;        verificarServidor()
+&nbsp;    }
+&nbsp;
+&nbsp;    when (estadoConexion) {
+&nbsp;        &quot;CARGANDO&quot; -&gt; {
+&nbsp;            Box(
+&nbsp;                modifier = Modifier.fillMaxSize(),
+&nbsp;                contentAlignment = Alignment.Center
+&nbsp;            ) {
+&nbsp;                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                    CircularProgressIndicator()
+&nbsp;                    Spacer(modifier = Modifier.height(12.dp))
+&nbsp;                    Text(&quot;Conectando con los microservicios...&quot;)
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;ERROR&quot; -&gt; {
+&nbsp;            Box(
+&nbsp;                modifier = Modifier
+&nbsp;                    .fillMaxSize()
+&nbsp;                    .padding(24.dp),
+&nbsp;                contentAlignment = Alignment.Center
+&nbsp;            ) {
+&nbsp;                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                    Text(
+&nbsp;                        text = &quot;Backend Desconectado&quot;,
+&nbsp;                        style = MaterialTheme.typography.headlineSmall,
+&nbsp;                        fontWeight = FontWeight.Bold,
+&nbsp;                        color = MaterialTheme.colorScheme.error,
+&nbsp;                        textAlign = TextAlign.Center
+&nbsp;                    )
+&nbsp;                    Spacer(modifier = Modifier.height(12.dp))
+&nbsp;                    Text(
+&nbsp;                        text = detalleError,
+&nbsp;                        textAlign = TextAlign.Center,
+&nbsp;                        color = MaterialTheme.colorScheme.onSurfaceVariant
+&nbsp;                    )
+&nbsp;                    Spacer(modifier = Modifier.height(24.dp))
+&nbsp;                    Button(onClick = { verificarServidor() }) {
+&nbsp;                        Text(&quot;Reintentar conexión&quot;)
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;CONECTADO&quot; -&gt; {
+&nbsp;            content()
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;@Composable
+&nbsp;fun AppNavigation() {
+&nbsp;    val context = LocalContext.current
+&nbsp;    var currentScreen by remember { mutableStateOf(&quot;welcome&quot;) }
+&nbsp;    var selectedPlayer by remember { mutableStateOf&lt;Player?&gt;(null) }
+&nbsp;    var selectedPoint by remember { mutableStateOf&lt;QrPoint?&gt;(null) }
+&nbsp;
+&nbsp;    // Variables para capturar coordenadas al presionar sostenido en el mapa (Admin)
+&nbsp;    var initialLat by remember { mutableStateOf&lt;Double?&gt;(null) }
+&nbsp;    var initialLng by remember { mutableStateOf&lt;Double?&gt;(null) }
+&nbsp;
+&nbsp;    // Control del botón físico o gesto de volver atrás en Android
+&nbsp;    BackHandler(enabled = currentScreen != &quot;welcome&quot;) {
+&nbsp;        when (currentScreen) {
+&nbsp;            &quot;registro&quot; -&gt; currentScreen = &quot;player_selection&quot;
+&nbsp;            &quot;player_selection&quot; -&gt; currentScreen = &quot;welcome&quot;
+&nbsp;            &quot;dashboard&quot; -&gt; currentScreen = &quot;player_selection&quot;
+&nbsp;            &quot;editar_perfil&quot; -&gt; currentScreen = &quot;dashboard&quot;
+&nbsp;            &quot;gestionar_locaciones&quot; -&gt; currentScreen = &quot;dashboard&quot;
+&nbsp;            &quot;subir_video&quot; -&gt; currentScreen = &quot;dashboard&quot;
+&nbsp;            &quot;coleccion&quot; -&gt; currentScreen = &quot;dashboard&quot;
+&nbsp;            &quot;mapa&quot; -&gt; currentScreen = &quot;dashboard&quot;
+&nbsp;            &quot;detalle_punto&quot; -&gt; currentScreen = &quot;mapa&quot;
+&nbsp;            else -&gt; currentScreen = &quot;welcome&quot;
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    when (currentScreen) {
+&nbsp;        &quot;welcome&quot; -&gt; {
+&nbsp;            WelcomeScreen(
+&nbsp;                onComenzarClick = { currentScreen = &quot;player_selection&quot; }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;registro&quot; -&gt; {
+&nbsp;            RegistroJugadorScreen(
+&nbsp;                onNavigateBack = { currentScreen = &quot;player_selection&quot; },
+&nbsp;                onRegistroExitoso = { currentScreen = &quot;player_selection&quot; }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;player_selection&quot; -&gt; {
+&nbsp;            PlayerSelectionScreen(
+&nbsp;                onPlayerSelected = { player: Player -&gt;
+&nbsp;                    selectedPlayer = player
+&nbsp;                    currentScreen = &quot;dashboard&quot;
+&nbsp;                },
+&nbsp;                onNavigateToRegister = { currentScreen = &quot;registro&quot; }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;dashboard&quot; -&gt; {
+&nbsp;            DashboardScreen(
+&nbsp;                player = selectedPlayer,
+&nbsp;                onNavigateToMapa = { currentScreen = &quot;mapa&quot; },
+&nbsp;                onNavigateToEscaner = { currentScreen = &quot;detalle_punto&quot; },
+&nbsp;                onNavigateToColeccion = { currentScreen = &quot;coleccion&quot; },
+&nbsp;                onNavigateToPerfil = { currentScreen = &quot;player_selection&quot; },
+&nbsp;                onNavigateToEditarPerfil = { currentScreen = &quot;editar_perfil&quot; },
+&nbsp;                onNavigateToGestionLocaciones = {
+&nbsp;                    initialLat = null
+&nbsp;                    initialLng = null
+&nbsp;                    currentScreen = &quot;gestionar_locaciones&quot;
+&nbsp;                },
+&nbsp;                onNavigateToSubirVideo = { currentScreen = &quot;subir_video&quot; },
+&nbsp;                onNavigateBack = { currentScreen = &quot;player_selection&quot; }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;gestionar_locaciones&quot; -&gt; {
+&nbsp;            GestionLocacionesScreen(
+&nbsp;                initialLat = initialLat,
+&nbsp;                initialLng = initialLng,
+&nbsp;                onNavigateBack = { currentScreen = &quot;dashboard&quot; }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;subir_video&quot; -&gt; {
+&nbsp;            SubirVideoScreen(
+&nbsp;                onNavigateBack = { currentScreen = &quot;dashboard&quot; }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;editar_perfil&quot; -&gt; {
+&nbsp;            EditarPerfilScreen(
+&nbsp;                player = selectedPlayer,
+&nbsp;                onNavigateBack = { currentScreen = &quot;dashboard&quot; },
+&nbsp;                onPerfilActualizado = { currentScreen = &quot;dashboard&quot; }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;coleccion&quot; -&gt; {
+&nbsp;            ColeccionScreen(
+&nbsp;                activePlayer = selectedPlayer,
+&nbsp;                onPlayerUpdated = { updatedPlayer -&gt;
+&nbsp;                    selectedPlayer = updatedPlayer
+&nbsp;                },
+&nbsp;                onNavigateBack = { currentScreen = &quot;dashboard&quot; }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;mapa&quot; -&gt; {
+&nbsp;            MapScreen(
+&nbsp;                activePlayer = selectedPlayer,
+&nbsp;                onNavigateToPointDetail = { point -&gt;
+&nbsp;                    selectedPoint = point
+&nbsp;                    currentScreen = &quot;detalle_punto&quot;
+&nbsp;                },
+&nbsp;                onNavigateToGestionLocaciones = {
+&nbsp;                    initialLat = null
+&nbsp;                    initialLng = null
+&nbsp;                    currentScreen = &quot;gestionar_locaciones&quot;
+&nbsp;                },
+&nbsp;                onNavigateToCrearPuntoEnCoords = { lat, lng -&gt;
+&nbsp;                    initialLat = lat
+&nbsp;                    initialLng = lng
+&nbsp;                    currentScreen = &quot;gestionar_locaciones&quot;
+&nbsp;                },
+&nbsp;                onNavigateBack = { currentScreen = &quot;dashboard&quot; }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        &quot;detalle_punto&quot; -&gt; {
+&nbsp;            DetallePuntoScreen(
+&nbsp;                point = selectedPoint,
+&nbsp;                activePlayer = selectedPlayer,
+&nbsp;                onNavigateBack = { currentScreen = &quot;mapa&quot; },
+&nbsp;                onPointCompleted = { updatedPlayer -&gt;
+&nbsp;                    selectedPlayer = updatedPlayer
+&nbsp;                    currentScreen = &quot;dashboard&quot;
+&nbsp;                }
+&nbsp;            )
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-02 22:59</div>
+</div>
+</body>
+</html>

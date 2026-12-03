@@ -1,9 +1,9 @@
 package com.example.aprendoiasantiago.network
 
 import com.example.aprendoiasantiago.model.Player
+import com.example.aprendoiasantiago.model.ProgresoRequest
 import com.example.aprendoiasantiago.model.QrPoint
 import com.example.aprendoiasantiago.model.VideoCapsule
-
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -44,4 +44,11 @@ interface BackendApiService {
 
     @DELETE("api/videos/{id}")
     suspend fun deleteVideo(@Path("id") id: Int): Response<Unit>
+
+    // 4. Progreso (Comunica ms-progreso con ms-jugadores y ms-contenido)
+    @GET("api/progress/player/{playerId}")
+    suspend fun getProgressByPlayer(@Path("playerId") playerId: Int): List<ProgresoRequest>
+
+    @POST("api/progress")
+    suspend fun registrarProgresoRemoto(@Body progreso: ProgresoRequest): Response<ProgresoRequest>
 }

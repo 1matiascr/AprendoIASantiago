@@ -2,10 +2,14 @@ package com.example.aprendoiasantiago.data
 
 import android.util.Log
 import com.example.aprendoiasantiago.model.Player
+import com.example.aprendoiasantiago.model.ProgresoRequest
 import com.example.aprendoiasantiago.model.QrPoint
 import com.example.aprendoiasantiago.model.VideoCapsule
 import com.example.aprendoiasantiago.network.BackendApiService
 import com.example.aprendoiasantiago.network.RetrofitCliente
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class GameRepository(
     private val playerDb: PlayerDatabaseHelper,
@@ -156,7 +160,29 @@ class GameRepository(
 
     fun registrarEscaneoQr(playerId: Int, pointId: Int, puntosBase: Int = 10): Player? {
         mapDb.markPointAsCompleted(pointId)
-        return sumarPuntosJugador(playerId, puntosBase)
+        val jugadorLocal = sumarPuntosJugador(playerId, puntosBase)
+
+        // Comunica los 3 microservicios: ms-progreso valida el jugador (ms-jugadores) y el punto (ms-contenido)
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val request = ProgresoRequest(
+                    playerId = playerId,
+                    pointId = pointId,
+                    categoria = "Historia IA",
+                    puntosGanados = puntosBase
+                )
+                val response = backendApi.registrarProgresoRemoto(request)
+                if (response.isSuccessful) {
+                    Log.d("BACKEND_SYNC", "Progreso registrado entre los 3 MS: ${response.body()}")
+                } else {
+                    Log.w("BACKEND_SYNC", "No se pudo sincronizar progreso remoto: HTTP ${response.code()}")
+                }
+            } catch (e: Exception) {
+                Log.e("BACKEND_SYNC", "Error de red sincronizando ms-progreso: ${e.message}")
+            }
+        }
+
+        return jugadorLocal
     }
 
     fun registrarVideoCompletado(playerId: Int, puntosBonus: Int): Player? {
@@ -166,4 +192,5 @@ class GameRepository(
     fun registrarSelfieTuristica(playerId: Int, puntosSelfie: Int = 100): Player? {
         return sumarPuntosJugador(playerId, puntosSelfie)
     }
+
 }

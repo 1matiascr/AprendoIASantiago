@@ -1,0 +1,137 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > BackendApiService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.aprendoiasantiago.network</a>
+</div>
+
+<h1>Coverage Summary for Class: BackendApiService (com.example.aprendoiasantiago.network)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+</tr>
+  <tr>
+    <td class="name">BackendApiService$Subclass0</td>
+  </tr>
+  <tr>
+    <td class="name">BackendApiService$Subclass0$auxiliary$42GWbtqx</td>
+  </tr>
+  <tr>
+    <td class="name">BackendApiService$Subclass0$auxiliary$lpdEXrzi</td>
+  </tr>
+  <tr>
+    <td class="name">BackendApiService$Subclass0$auxiliary$WNTqPn0P</td>
+  </tr>
+  <tr>
+    <td class="name">BackendApiService$Subclass0$auxiliary$xeZl86Ah</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.aprendoiasantiago.network
+&nbsp;
+&nbsp;import com.example.aprendoiasantiago.model.Player
+&nbsp;import com.example.aprendoiasantiago.model.ProgresoRequest
+&nbsp;import com.example.aprendoiasantiago.model.QrPoint
+&nbsp;import com.example.aprendoiasantiago.model.VideoCapsule
+&nbsp;import retrofit2.Response
+&nbsp;import retrofit2.http.*
+&nbsp;
+&nbsp;interface BackendApiService {
+&nbsp;
+&nbsp;    // 1. Jugadores
+&nbsp;    @GET(&quot;api/players&quot;)
+&nbsp;    suspend fun getPlayers(): List&lt;Player&gt;
+&nbsp;
+&nbsp;    @POST(&quot;api/players&quot;)
+&nbsp;    suspend fun createPlayer(@Body player: Player): Response&lt;Player&gt;
+&nbsp;
+&nbsp;    @PUT(&quot;api/players/{id}&quot;)
+&nbsp;    suspend fun updatePlayer(@Path(&quot;id&quot;) id: Int, @Body player: Player): Response&lt;Player&gt;
+&nbsp;
+&nbsp;    // 2. Locaciones QR
+&nbsp;    @GET(&quot;api/points&quot;)
+&nbsp;    suspend fun getPoints(): List&lt;QrPoint&gt;
+&nbsp;
+&nbsp;    @POST(&quot;api/points&quot;)
+&nbsp;    suspend fun createPoint(@Body point: QrPoint): Response&lt;QrPoint&gt;
+&nbsp;
+&nbsp;    @PUT(&quot;api/points/{id}&quot;)
+&nbsp;    suspend fun updatePoint(@Path(&quot;id&quot;) id: Int, @Body point: QrPoint): Response&lt;QrPoint&gt;
+&nbsp;
+&nbsp;    @DELETE(&quot;api/points/{id}&quot;)
+&nbsp;    suspend fun deletePoint(@Path(&quot;id&quot;) id: Int): Response&lt;Unit&gt;
+&nbsp;
+&nbsp;    // 3. Videos / Shorts
+&nbsp;    @GET(&quot;api/videos&quot;)
+&nbsp;    suspend fun getAllVideos(): List&lt;VideoCapsule&gt;
+&nbsp;
+&nbsp;    @GET(&quot;api/videos/point/{pointId}&quot;)
+&nbsp;    suspend fun getVideosByPoint(@Path(&quot;pointId&quot;) pointId: Int): List&lt;VideoCapsule&gt;
+&nbsp;
+&nbsp;    @POST(&quot;api/videos&quot;)
+&nbsp;    suspend fun createVideo(@Body video: VideoCapsule): Response&lt;VideoCapsule&gt;
+&nbsp;
+&nbsp;    @DELETE(&quot;api/videos/{id}&quot;)
+&nbsp;    suspend fun deleteVideo(@Path(&quot;id&quot;) id: Int): Response&lt;Unit&gt;
+&nbsp;
+&nbsp;    // 4. Progreso (Comunica ms-progreso con ms-jugadores y ms-contenido)
+&nbsp;    @GET(&quot;api/progress/player/{playerId}&quot;)
+&nbsp;    suspend fun getProgressByPlayer(@Path(&quot;playerId&quot;) playerId: Int): List&lt;ProgresoRequest&gt;
+&nbsp;
+&nbsp;    @POST(&quot;api/progress&quot;)
+&nbsp;    suspend fun registrarProgresoRemoto(@Body progreso: ProgresoRequest): Response&lt;ProgresoRequest&gt;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-02 22:59</div>
+</div>
+</body>
+</html>
