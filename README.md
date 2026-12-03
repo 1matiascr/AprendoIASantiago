@@ -1,118 +1,131 @@
-# 🗺️ Aprendo IA Jugando en Santiago
+# Aprendo IA Santiago
 
-**Aprendo IA Jugando en Santiago** es una aplicación móvil nativa para Android diseñada para promover la exploración cultural e histórica de la ciudad de Santiago a través de la ludificación (gamificación), el uso de códigos QR y cápsulas educativas orientadas a la Inteligencia Artificial.
-
-Los usuarios pueden registrarse, seleccionar su perfil de explorador, consultar hitos turísticos en un mapa interactivo, escanear códigos QR situados en puntos estratégicos de la ciudad, sumar puntos de experiencia y desbloquear contenido multimedia interactivo.
+Aplicación móvil educativa y gamificada desarrollada en **Kotlin** y **Jetpack Compose** para Android. Su objetivo es democratizar el aprendizaje sobre **Inteligencia Artificial** mientras los usuarios recorren puntos históricos y turísticos emblemáticos de Santiago de Chile (Plaza de Armas, Palacio de La Moneda, Cerro Santa Lucía, entre otros) mediante geolocalización, escaneo de códigos QR, cápsulas de video educativas y retos fotográficos.
 
 ---
 
-## 🚀 Características Principales
+## 1. Integrantes del Equipo
 
-* **Gamificación y Sistema de Puntos:** Los exploradores ganan puntos de experiencia (+100 PTS) y suben de nivel a medida que escanean hitos turísticos en la ciudad.
-* **Escáner QR Integrado con Google ML Kit:** Integración con `GmsBarcodeScanning` para un escaneo rápido, seguro y nativo sin necesidad de solicitar permisos manuales de cámara.
-* **Procesamiento de Contenido JSON:** Capacidad para deserializar contenido en formato JSON dentro de los códigos QR para mostrar cápsulas informativas y enlaces a videos educativos.
-* **Persistencia Local con SQLite:** Almacenamiento seguro en la base de datos local para la gestión de usuarios, roles (Admin/Creador/Usuario), progreso y puntos turísticos completados.
-* **Interfaz Moderna y Animada (Material 3):** UI dinámica desarrollada con Jetpack Compose que incluye animaciones táctiles, estados reactivos y barras de progreso.
-* **Mapa e Hitos Turísticos:** Consulta e interacción con puntos de interés histórico y cultural en Santiago.
+* **[Nombre y Apellido Integrante 1]** – Desarrollo Frontend (Jetpack Compose), Integración Retrofit, Pruebas Unitarias y Firma APK.
+* **[Nombre y Apellido Integrante 2]** – Desarrollo Backend (Microservicios Spring Boot), Base de Datos, Arquitectura y Gestión Trello.
+* **Asignatura:** Desarrollo de Aplicaciones Móviles (DSY1105) – Duoc UC.
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
+## 2. Funcionalidades Principales
 
-* **Lenguaje:** [Kotlin](https://kotlinlang.org/)
-* **UI Framework:** [Jetpack Compose](https://developer.android.com/jetpack/compose)
-* **Diseño:** [Material Design 3](https://m3.material.io/)
-* **Escáner QR:** [Google ML Kit / Barcode Scanning (GMS)](https://developers.google.com/ml-kit/vision/barcode-scanning)
-* **Persistencia de Datos:** [SQLite](https://developer.android.com/training/data-storage/sqlite) (`SQLiteOpenHelper`)
-* **Arquitectura:** MVVM (Model-View-ViewModel) + Estado Unidireccional
-* **Navegación:** State-based Navigation en Jetpack Compose
+* **Autenticación y Roles de Usuario:** Registro e inicio de sesión con soporte para perfiles de **Explorador/Jugador**, **Creador de Contenido** y **Administrador**, sincronizando SQLite local (`PlayerDatabaseHelper`) con el backend remoto (`ms-jugadores`).
+* **Mapa Interactivo y Geolocalización:** Visualización en tiempo real de rutas y puntos de interés en Santiago mediante mapas integrados (`OSMDroid` / `Google Maps Compose`), diferenciando locaciones pendientes y completadas.
+* **Escaneo de Códigos QR y Gamificación:** Validación presencial en puntos turísticos mediante escáner QR (`Google Play Services Code Scanner`), acreditando puntos de experiencia y sincronizando el avance entre microservicios.
+* **Cápsulas de Video Educativas:** Reproducción y publicación de contenido audiovisual sobre Inteligencia Artificial por parte de los creadores de contenido (`ms-contenido`).
+* **Reto Selfie Turística y Ranking:** Captura de evidencia fotográfica en locaciones con bonificación de puntaje y tabla de clasificación actualizada.
+* **Persistencia Híbrida (Local + Remota):** Almacenamiento local en SQLite combinado con sincronización REST en tiempo real hacia Spring Boot y consumo de API externa de clima.
 
 ---
 
-## 📂 Estructura del Proyecto
+## 3. Arquitectura y Endpoints Utilizados
 
-```text
-com.example.aprendoiasantiago/
-│
-├── data/                             # Persistencia y Fuentes de Datos (SQLite)
-│   ├── MapDatabaseHelper.kt          # Manejo de la BD local SQLite
-│   └── PlayerDatabaseHelper.kt       # Manejo de usuarios/jugadores en SQLite
-│
-├── model/                            # Clases de Datos (Entidades)
-│   ├── Player.kt                     # Modelo de Jugador
-│   └── QrPoint.kt                    # Modelo del Punto QR / Hito
-│
-├── ui/                               # Interfaz de Usuario (Pantallas y ViewModels)
-│   ├── theme/                        # Estilos, colores y tipografía
-│   │   ├── Color.kt
-│   │   ├── Theme.kt
-│   │   └── Type.kt
-│   │
-│   ├── components/                   # Componentes visuales reutilizables
-│   │   └── FeatureItem.kt
-│   │
-│   ├── screens/                      # Pantallas Composable
-│   │   ├── WelcomeScreen.kt          # 1. Bienvenida / Inicio
-│   │   ├── PlayerSelectionScreen.kt  # 3. Selección de Jugador
-│   │   ├── MapScreen.kt              # 5. Mapa de Santiago
-│   │   ├── DashboardScreen.kt        # 4. Principal / Dashboard
-│   │   ├── DetallePuntoScreen.kt     # 6. Detalle del Punto
-│   │   └── RegistroJugadorScreen.kt  # 2. Registro de Jugador
-│   │
-│   └── viewmodels/                   # Lógica de Estado y Controladores (MVVM)
-│       ├── DashboardViewModel.kt
-│       ├── DetallePuntoViewModel.kt
-│       └── RegistroViewModel.kt
-│
-└── MainActivity.kt                   # Punto de entrada y gestión de navegación
+La aplicación implementa una arquitectura **MVVM** con repositorio híbrido (`GameRepository`) conectada a **3 microservicios propios en Spring Boot** y **1 API externa** vía Retrofit:
+
+### A. Microservicios Propios (Spring Boot)
+
+| Microservicio | Método | Endpoint | Descripción |
+| :--- | :--- | :--- | :--- |
+| **`ms-jugadores`** | `GET` | `/api/players` | Obtiene el listado completo de jugadores y puntajes. |
+| **`ms-jugadores`** | `POST` | `/api/players` | Registra un nuevo jugador en el servidor antes de persistir en SQLite. |
+| **`ms-jugadores`** | `PUT` | `/api/players/{id}` | Actualiza perfil, avatar y puntaje acumulado del jugador. |
+| **`ms-contenido`** | `GET` | `/api/points` | Lista las locaciones y puntos QR disponibles en Santiago. |
+| **`ms-contenido`** | `POST` | `/api/points` | Crea una nueva locación QR (rol Administrador/Creador). |
+| **`ms-contenido`** | `PUT` | `/api/points/{id}` | Actualiza información o coordenadas de un punto QR existente. |
+| **`ms-contenido`** | `DELETE` | `/api/points/{id}` | Elimina una locación QR del catálogo. |
+| **`ms-contenido`** | `POST` | `/api/videos` | Publica una nueva cápsula de video educativa. |
+| **`ms-progreso`** | `POST` | `/api/progreso` | Registra el escaneo QR validando jugador (`ms-jugadores`) y punto (`ms-contenido`). |
+
+### B. API Externa (Open-Meteo Weather API)
+
+* **Base URL:** `https://api.open-meteo.com/`
+* **Endpoint:** `GET /v1/forecast?latitude=-33.4489&longitude=-70.6693&current_weather=true`
+* **Uso en la App:** Consulta las condiciones meteorológicas actuales de Santiago de Chile en tiempo real para enriquecer la experiencia de recorrido al aire libre.
+
+---
+
+## 4. Guía de Instalación y Ejecución del Proyecto Completo
+
+### Prerrequisitos
+* **JDK 11** o superior (JDK 17 recomendado para Spring Boot).
+* **Android Studio Ladybug / Meerkat** (AGP 8.13+, SDK 35).
+* **Docker Desktop** (opcional, si levantas los microservicios con contenedores) o Maven.
+* Dispositivo físico Android (API 24+) o Emulador Android configurado.
+
+### Paso 1: Clonar el Repositorio
+```bash
+git clone [https://github.com/](https://github.com/)[TU_USUARIO]/[NOMBRE_DEL_REPOSITORIO].git
+cd [NOMBRE_DEL_REPOSITORIO]
+
 ```
 
----
+### Paso 2: Levantar los Microservicios Backend (Spring Boot)
 
-## 🔧 Instalación y Configuración
+1. Si cuentas con `docker-compose.yml` en la carpeta del backend, ejecutar:
+```bash
+cd backend
+docker-compose up --build -d
 
-### Requisitos Previos
-* **Android Studio:** Ladybug (2024.2.1) o superior.
-* **JDK:** Versión 17 o superior.
-* **SDK Mínimo:** API 24 (Android 7.0 Nougat) o superior.
-* **Google Play Services:** Requerido en el dispositivo/emulador para el escáner ML Kit.
+```
 
-### Pasos para Ejecutar
-1. **Clonar el repositorio:**
-   ```bash
-   git clone https://github.com/tu-usuario/aprendo-ia-santiago.git
-   ```
-2. **Abrir el proyecto en Android Studio.**
-3. **Sincronizar Gradle:** Espera a que las dependencias (`play-services-code-scanner`, `compose`, etc.) se descarguen correctamente.
-4. **Ejecutar en un dispositivo físico o emulador con Google Play Services instalado.**
 
----
+*(Alternativa sin Docker: abrir cada proyecto `ms-jugadores`, `ms-contenido` y `ms-progreso` y ejecutar `./mvnw spring-boot:run`).*
+2. Verificar en el navegador que los servicios estén activos en sus puertos locales:
+* Jugadores: `http://localhost:8081/api/players`
+* Contenido: `http://localhost:8082/api/points`
+* Progreso: `http://localhost:8083/api/progreso`
 
-## 📱 Guía de Uso
 
-1. **Bienvenida:** Pantalla inicial con introducción al proyecto.
-2. **Selección / Registro de Jugador:** Crea un nuevo perfil o selecciona un jugador existente guardado en la base de datos SQLite.
-3. **Dashboard / Panel Principal:** Consulta tu nivel de explorador, total de puntos obtenidos y accesos directos.
-4. **Mapa de Santiago:** Revisa los hitos turísticos disponibles en la ciudad.
-5. **Detalle del Punto y Escaneo QR:**
-   * Selecciona un hito turístico para ver su información y ubicación.
-   * Haz clic en **Escanear Código QR** para iniciar el escáner de Google.
-   * Apunta a un código QR con formato JSON válido como el siguiente:
-     ```json
-     {
-       "titulo": "Plaza de Armas y la IA",
-       "descripcion": "Descubre la historia del centro histórico con cápsulas dinámicas.",
-       "url": "https://www.youtube.com/shorts/LcrPS1-jacs"
-     }
-     ```
-   * ¡Al escanear correctamente recibirás **+100 PTS** de experiencia y se actualizará tu progreso!
+
+### Paso 3: Configurar la Red y Ejecutar la App Android
+
+1. Abrir la carpeta raíz del proyecto en **Android Studio** y esperar la sincronización de Gradle.
+2. Verificar la IP en `app/src/main/java/com/example/aprendoiasantiago/network/RetrofitCliente.kt`:
+* **En Emulador Android:** usar `http://10.0.2.2:[PUERTO]/`
+* **En Dispositivo Físico (Wi-Fi):** usar la IPv4 local del PC (`http://192.168.X.X:[PUERTO]/`).
+
+
+3. Ejecutar la aplicación con **Run 'app'** (`Shift + F10`).
+4. **Credenciales de prueba precargadas:**
+* **Administrador:** Usuario `Admin` / Contraseña `123`
+* **Creador de Contenido:** Usuario `GenCont` / Contraseña `123`
+* **Jugador:** Usuario `AnitaA` / Contraseña `1234`
+
+
 
 ---
 
-## 📄 Licencia
+## 5. Pruebas Unitarias y Cobertura de Código (80%+)
 
-Este proyecto está bajo la Licencia **MIT** - consulta el archivo [LICENSE](LICENSE) para más detalles.
+La lógica de negocio (`GameRepository`, `ViewModels`, `Model` y `Network`) cuenta con pruebas unitarias automatizadas desarrolladas con **JUnit 4**, **MockK** y **Kotlin Coroutines Test**:
+
+* **Ejecutar suite de pruebas unitarias (100% aprobadas):**
+```bash
+./gradlew testDebugUnitTest
+
+```
+
+
+*Reporte HTML:* `app/build/reports/tests/testDebugUnitTest/index.html`
+* **Generar reporte de cobertura de código (JaCoCo):**
+```bash
+./gradlew createDebugUnitTestCoverageReport
+
+```
+
+
+*Reporte HTML:* `app/build/reports/coverage/test/debug/index.html`
 
 ---
 
-Desarrollado como proyecto educativo para fomentar la tecnología, la educación en Inteligencia Artificial y el turismo cultural en Santiago de Chile. 🇨🇱✨
+## 6. Planificación Colaborativa (Trello) y Evidencias
+
+<img width="1919" height="914" alt="Trellojeje" src="https://github.com/user-attachments/assets/7ef69326-17d6-455c-98be-831f5be72cef" />
+
+* **APK Firmado (`release`):** `app/release/app-release.apk`
+* **Keystore (`.jks`):** `aprendoiasantiago_key.jks` (Alias: `aprendoiasantiago_alias`)
