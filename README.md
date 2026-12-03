@@ -6,8 +6,8 @@ Aplicación móvil educativa y gamificada desarrollada en **Kotlin** y **Jetpack
 
 ## 1. Integrantes del Equipo
 
-* **[Nombre y Apellido Integrante 1]** – Desarrollo Frontend (Jetpack Compose), Integración Retrofit, Pruebas Unitarias y Firma APK.
-* **[Nombre y Apellido Integrante 2]** – Desarrollo Backend (Microservicios Spring Boot), Base de Datos, Arquitectura y Gestión Trello.
+* **Matias Currin**
+* **ALEJANDRO ANDRES RODRIGUEZ**
 * **Asignatura:** Desarrollo de Aplicaciones Móviles (DSY1105) – Duoc UC.
 
 ---
